@@ -18,7 +18,7 @@ export default function VideosPage() {
 
       <main className="flex-1 hallmark-container w-full py-8 sm:py-10 space-y-6">
         <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <Link href="/" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
             Trang chủ
           </Link>
           <span>/</span>

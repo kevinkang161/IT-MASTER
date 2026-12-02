@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { useAuth } from "@/lib/auth/auth-context";
 import { MOCK_LESSONS, MOCK_QUESTIONS, MOCK_EXAMS, MOCK_LEADERBOARD } from "@/lib/mock-data";
+import { getGradeTheme, TECH_ACTIVE_PILL, TECH_INACTIVE_PILL, TECH_INPUT_FOCUS } from "@/lib/theme-styles";
 
 type AdminTab = "overview" | "lessons" | "questions" | "exams" | "users";
 
@@ -137,14 +138,16 @@ export default function AdminDashboardPage() {
 
       <main className="flex-1 hallmark-container w-full py-8 sm:py-10 space-y-6">
         {/* ADMIN HEADER */}
-        <div className="hallmark-surface p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="hallmark-surface overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
+          <div className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-[var(--accent-subtle)] border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
                   Trung tâm Quản trị Nội dung
                 </h1>
                 <Badge variant="primary">Quản trị viên</Badge>
@@ -172,11 +175,12 @@ export default function AdminDashboardPage() {
               <span>Đăng xuất</span>
             </Button>
           </div>
+          </div>
         </div>
 
         {/* SAMPLE MODE CLARITY NOTICE */}
-        <div className="p-3.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border)] flex items-start gap-2.5 text-xs text-[var(--text-secondary)]">
-          <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-lg bg-[var(--accent-subtle)] border border-indigo-200 dark:border-cyan-500/30 flex items-start gap-2.5 text-xs text-[var(--text-secondary)]">
+          <Info className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0 mt-0.5" />
           <span>
             <strong>Lưu ý dữ liệu mẫu:</strong> Số liệu học sinh và thao tác thêm/xóa bài giảng ở trang này đang phản ánh bộ dữ liệu seed cục bộ trong phiên trình duyệt (chưa ghi xuống Supabase khi chạy ở chế độ Demo).
           </span>
@@ -200,10 +204,8 @@ export default function AdminDashboardPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer border ${
-                  isActive
-                    ? "bg-blue-600 text-white border-blue-600 font-semibold"
-                    : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap cursor-pointer border ${
+                  isActive ? TECH_ACTIVE_PILL : TECH_INACTIVE_PILL
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -217,7 +219,9 @@ export default function AdminDashboardPage() {
         {activeTab === "overview" && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              <Card className="p-5">
+              <Card className="overflow-hidden">
+                <div className="h-[3px] w-full bg-gradient-to-r from-cyan-500 to-sky-400" />
+                <div className="p-5">
                 <span className="text-xs font-medium text-[var(--text-muted)]">
                   Tài khoản học sinh mẫu
                 </span>
@@ -227,21 +231,27 @@ export default function AdminDashboardPage() {
                 <div className="text-xs text-[var(--text-secondary)] mt-1">
                   Dữ liệu minh họa
                 </div>
+                </div>
               </Card>
 
-              <Card className="p-5">
+              <Card className="overflow-hidden">
+                <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 to-blue-500" />
+                <div className="p-5">
                 <span className="text-xs font-medium text-[var(--text-muted)]">
                   Bài giảng hiện có
                 </span>
                 <div className="text-2xl font-bold font-mono text-[var(--text-primary)] mt-1 tabular-nums">
                   {lessonsList.length} bài
                 </div>
-                <div className="text-xs text-blue-600 dark:text-blue-400 mt-1">
+                <div className="text-xs text-indigo-600 dark:text-cyan-400 mt-1">
                   3 khối lớp 10, 11, 12
+                </div>
                 </div>
               </Card>
 
-              <Card className="p-5">
+              <Card className="overflow-hidden">
+                <div className="h-[3px] w-full bg-gradient-to-r from-amber-500 to-orange-400" />
+                <div className="p-5">
                 <span className="text-xs font-medium text-[var(--text-muted)]">
                   Ngân hàng câu hỏi
                 </span>
@@ -251,9 +261,12 @@ export default function AdminDashboardPage() {
                 <div className="text-xs text-amber-600 dark:text-amber-400 mt-1">
                   Đầy đủ 3 định dạng
                 </div>
+                </div>
               </Card>
 
-              <Card className="p-5">
+              <Card className="overflow-hidden">
+                <div className="h-[3px] w-full bg-gradient-to-r from-violet-600 to-indigo-500" />
+                <div className="p-5">
                 <span className="text-xs font-medium text-[var(--text-muted)]">
                   Đề thi thử THPT
                 </span>
@@ -262,6 +275,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <div className="text-xs text-[var(--text-secondary)] mt-1">
                   Ma trận GDPT 2018
+                </div>
                 </div>
               </Card>
             </div>
@@ -300,7 +314,7 @@ export default function AdminDashboardPage() {
             </div>
 
             {showAddLessonModal && (
-              <div className="p-5 hallmark-surface border-blue-300 dark:border-blue-800 space-y-3">
+              <div className="p-5 hallmark-surface border-indigo-300 dark:border-cyan-500/40 space-y-3">
                 <h4 className="text-sm font-bold text-[var(--text-primary)]">
                   Thêm bản nháp bài giảng mới (trong phiên hiện tại)
                 </h4>
@@ -310,7 +324,7 @@ export default function AdminDashboardPage() {
                     value={newLessonTitle}
                     onChange={(e) => setNewLessonTitle(e.target.value)}
                     placeholder="Tiêu đề bài giảng (ví dụ: Bài 2: Vòng lặp For trong Python)..."
-                    className="flex-1 p-2.5 text-xs sm:text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className={`flex-1 p-2.5 text-xs sm:text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] ${TECH_INPUT_FOCUS}`}
                     required
                   />
                   <div className="flex items-center gap-2">
@@ -421,12 +435,14 @@ export default function AdminDashboardPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {MOCK_EXAMS.map((exam) => (
-                <Card key={exam.id} className="p-5 flex flex-col justify-between">
+                <Card key={exam.id} className="overflow-hidden flex flex-col justify-between">
+                  <div className={`h-[3px] w-full bg-gradient-to-r ${getGradeTheme(exam.grade_id).barGradient}`} />
+                  <div className="p-5 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <Badge variant="primary" className="font-mono">
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold border ${getGradeTheme(exam.grade_id).badgeClass}`}>
                         Lớp {exam.grade_id}
-                      </Badge>
+                      </span>
                       <Badge variant="success">Đang mở</Badge>
                     </div>
                     <h4 className="text-sm font-bold text-[var(--text-primary)]">{exam.title}</h4>
@@ -443,6 +459,7 @@ export default function AdminDashboardPage() {
                         Xem phòng thi
                       </Button>
                     </Link>
+                  </div>
                   </div>
                 </Card>
               ))}

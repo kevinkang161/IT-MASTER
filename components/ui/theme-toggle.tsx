@@ -43,8 +43,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggleTheme}
       aria-label="Chuyển chế độ Sáng / Tối"
       title={isDark ? "Chuyển sang chế độ Sáng" : "Chuyển sang chế độ Tối"}
-      className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer ${
-        isDark ? "text-amber-300 hover:text-amber-200" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+      className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--bg-subtle)] hover:border-indigo-300 dark:hover:border-cyan-500/50 transition-all cursor-pointer ${
+        isDark ? "text-cyan-300 hover:text-cyan-200" : "text-indigo-600 hover:text-indigo-700"
       } ${className}`}
     >
       {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}

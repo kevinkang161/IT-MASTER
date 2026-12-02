@@ -34,6 +34,7 @@ import {
 } from "@/lib/exam-grading";
 import { isExamUnlockedForUser } from "@/lib/trial-limits";
 import { DemoLockedCard } from "@/components/auth/demo-trial-banner";
+import { getGradeTheme, TECH_INPUT_FOCUS } from "@/lib/theme-styles";
 
 export default function ExamRoomPage() {
   const params = useParams();
@@ -242,7 +243,7 @@ export default function ExamRoomPage() {
         <div className="hallmark-container w-full mb-6 flex items-center justify-between">
           <Link
             href="/exams"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Quay lại danh sách phòng thi</span>
@@ -259,11 +260,13 @@ export default function ExamRoomPage() {
   const singleChoiceQuestions = questions.filter((q) => q.question_type === "single_choice");
   const trueFalseQuestions = questions.filter((q) => q.question_type === "true_false");
   const shortAnswerQuestions = questions.filter((q) => q.question_type === "short_answer");
+  const gradeTheme = getGradeTheme(exam.grade_id);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] flex flex-col font-sans transition-colors">
       {/* EXAM TOP BAR */}
-      <header className="sticky top-0 z-40 bg-[var(--surface)]/95 backdrop-blur-sm border-b border-[var(--border)]">
+      <header className="sticky top-0 z-40 tech-glass border-b border-[var(--border)]">
+        <div className={`h-[2px] w-full bg-gradient-to-r ${gradeTheme.barGradient}`} />
         <div className="hallmark-container h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <Link
@@ -275,7 +278,7 @@ export default function ExamRoomPage() {
             </Link>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[var(--accent-subtle)] text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 tabular-nums">
+                <span className={`font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded border tabular-nums ${gradeTheme.badgeClass}`}>
                   Khối {exam.grade_id}
                 </span>
                 <span className="text-xs text-[var(--text-muted)] hidden sm:inline font-mono tabular-nums">
@@ -343,7 +346,7 @@ export default function ExamRoomPage() {
             <div className="p-3.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border)] space-y-2 text-xs">
               <div className="flex justify-between text-[var(--text-secondary)]">
                 <span>Số câu đã trả lời:</span>
-                <strong className="font-mono tabular-nums text-blue-600 dark:text-blue-400">
+                <strong className="font-mono tabular-nums text-indigo-600 dark:text-cyan-400">
                   {answeredCount} / {questions.length} câu
                 </strong>
               </div>
@@ -394,16 +397,16 @@ export default function ExamRoomPage() {
               {/* PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN */}
               {singleChoiceQuestions.length > 0 && (
                 <section className="space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-indigo-200/70 dark:border-indigo-500/30">
                     <div className="space-y-0.5">
-                      <h2 className="text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400">
+                      <h2 className="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400">
                         Phần I: Trắc nghiệm nhiều lựa chọn
                       </h2>
                       <p className="text-xs text-[var(--text-secondary)]">
                         Trả lời từ câu 1 đến câu {singleChoiceQuestions.length}. Mỗi câu chọn một phương án đúng.
                       </p>
                     </div>
-                    <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700/60 tabular-nums">
                       {singleChoiceQuestions.length} câu
                     </span>
                   </div>
@@ -418,15 +421,15 @@ export default function ExamRoomPage() {
                           key={q.id}
                           id={`q-${q.id}`}
                           onClick={() => setActiveQuestionId(q.id)}
-                          className={`p-5 sm:p-6 rounded-xl border transition-colors bg-[var(--surface)] ${
+                          className={`p-5 sm:p-6 rounded-xl border transition-all bg-[var(--surface)] shadow-sm ${
                             activeQuestionId === q.id
-                              ? "border-blue-600 dark:border-blue-500"
+                              ? "border-indigo-500 dark:border-cyan-400 shadow-md shadow-indigo-500/10"
                               : "border-[var(--border)]"
                           }`}
                         >
                           <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[var(--text-primary)] text-[var(--bg)] tabular-nums">
+                              <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-gradient-to-r from-indigo-600 to-blue-600 text-white tabular-nums">
                                 Câu {idx + 1}
                               </span>
                               <span className="text-[11px] text-[var(--text-muted)] border border-[var(--border)] px-2 py-0.5 rounded">
@@ -481,14 +484,14 @@ export default function ExamRoomPage() {
                                   }
                                   className={`w-full text-left p-3.5 rounded-lg border text-xs sm:text-sm flex items-start gap-3 cursor-pointer transition-colors select-none ${
                                     isSelected
-                                      ? "bg-[var(--accent-subtle)] border-blue-600 dark:border-blue-500 text-[var(--text-primary)] font-medium"
+                                      ? "bg-[var(--accent-subtle)] border-indigo-600 dark:border-cyan-400 text-[var(--text-primary)] font-medium"
                                       : "bg-[var(--bg)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)]"
                                   }`}
                                 >
                                   <span
                                     className={`w-6 h-6 rounded flex items-center justify-center font-mono text-xs font-semibold shrink-0 transition-colors ${
                                       isSelected
-                                        ? "bg-blue-600 text-white"
+                                        ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white"
                                         : "bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)]"
                                     }`}
                                   >
@@ -509,16 +512,16 @@ export default function ExamRoomPage() {
               {/* PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI */}
               {trueFalseQuestions.length > 0 && (
                 <section className="space-y-4 pt-2">
-                  <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-cyan-200/70 dark:border-cyan-500/30">
                     <div className="space-y-0.5">
-                      <h2 className="text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400">
+                      <h2 className="text-xs sm:text-sm font-bold text-cyan-700 dark:text-cyan-400">
                         Phần II: Trắc nghiệm Đúng / Sai
                       </h2>
                       <p className="text-xs text-[var(--text-secondary)]">
                         Trong mỗi ý a, b, c, d hãy chọn Đúng hoặc Sai.
                       </p>
                     </div>
-                    <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-700/60 tabular-nums">
                       {trueFalseQuestions.length} câu
                     </span>
                   </div>
@@ -534,15 +537,15 @@ export default function ExamRoomPage() {
                           key={q.id}
                           id={`q-${q.id}`}
                           onClick={() => setActiveQuestionId(q.id)}
-                          className={`p-5 sm:p-6 rounded-xl border transition-colors bg-[var(--surface)] ${
+                          className={`p-5 sm:p-6 rounded-xl border transition-all bg-[var(--surface)] shadow-sm ${
                             activeQuestionId === q.id
-                              ? "border-blue-600 dark:border-blue-500"
+                              ? "border-cyan-500 dark:border-cyan-400 shadow-md shadow-cyan-500/10"
                               : "border-[var(--border)]"
                           }`}
                         >
                           <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[var(--text-primary)] text-[var(--bg)] tabular-nums">
+                              <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-gradient-to-r from-cyan-600 to-sky-500 text-white tabular-nums">
                                 Câu {absoluteIndex}
                               </span>
                               <span className="text-[11px] text-[var(--text-muted)] border border-[var(--border)] px-2 py-0.5 rounded">
@@ -615,7 +618,7 @@ export default function ExamRoomPage() {
                                         }
                                         className={`py-1.5 rounded text-xs font-semibold transition-colors border cursor-pointer ${
                                           val === true
-                                            ? "bg-blue-600 text-white border-blue-600"
+                                            ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-sm"
                                             : "border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                                         }`}
                                       >
@@ -634,7 +637,7 @@ export default function ExamRoomPage() {
                                         }
                                         className={`py-1.5 rounded text-xs font-semibold transition-colors border cursor-pointer ${
                                           val === false
-                                            ? "bg-slate-700 dark:bg-slate-600 text-white border-slate-700 dark:border-slate-600"
+                                            ? "bg-violet-600 dark:bg-violet-500 text-white border-violet-600 dark:border-violet-500 shadow-sm"
                                             : "border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                                         }`}
                                       >
@@ -656,16 +659,16 @@ export default function ExamRoomPage() {
               {/* PHẦN III: TRẢ LỜI NGẮN */}
               {shortAnswerQuestions.length > 0 && (
                 <section className="space-y-4 pt-2">
-                  <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-violet-200/70 dark:border-violet-500/30">
                     <div className="space-y-0.5">
-                      <h2 className="text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400">
+                      <h2 className="text-xs sm:text-sm font-bold text-violet-600 dark:text-violet-400">
                         Phần III: Trả lời ngắn
                       </h2>
                       <p className="text-xs text-[var(--text-secondary)]">
                         Giải bài toán và nhập trực tiếp giá trị số hoặc chuỗi kết quả vào ô bên dưới.
                       </p>
                     </div>
-                    <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-700/60 tabular-nums">
                       {shortAnswerQuestions.length} câu
                     </span>
                   </div>
@@ -681,15 +684,15 @@ export default function ExamRoomPage() {
                           key={q.id}
                           id={`q-${q.id}`}
                           onClick={() => setActiveQuestionId(q.id)}
-                          className={`p-5 sm:p-6 rounded-xl border transition-colors bg-[var(--surface)] ${
+                          className={`p-5 sm:p-6 rounded-xl border transition-all bg-[var(--surface)] shadow-sm ${
                             activeQuestionId === q.id
-                              ? "border-blue-600 dark:border-blue-500"
+                              ? "border-violet-500 dark:border-violet-400 shadow-md shadow-violet-500/10"
                               : "border-[var(--border)]"
                           }`}
                         >
                           <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[var(--text-primary)] text-[var(--bg)] tabular-nums">
+                              <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-gradient-to-r from-violet-600 to-indigo-500 text-white tabular-nums">
                                 Câu {absoluteIndex}
                               </span>
                               <span className="text-[11px] text-[var(--text-muted)] border border-[var(--border)] px-2 py-0.5 rounded">
@@ -741,7 +744,7 @@ export default function ExamRoomPage() {
                                 }))
                               }
                               placeholder="Nhập số hoặc chuỗi kết quả..."
-                              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--text-primary)] font-mono text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
+                              className={`w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--text-primary)] font-mono text-sm tabular-nums transition-colors ${TECH_INPUT_FOCUS}`}
                             />
                           </div>
                         </article>
@@ -755,12 +758,14 @@ export default function ExamRoomPage() {
             {/* RIGHT COLUMN: STICKY HUD SIDEBAR */}
             <aside className="lg:col-span-4 sticky top-20 space-y-4">
               {/* TIMER HUD */}
-              <div className="hallmark-surface p-5 space-y-4">
+              <div className="hallmark-surface overflow-hidden">
+                <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
+                <div className="p-5 space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     Thời gian làm bài
                   </span>
-                  <span className="text-xs font-mono text-blue-600 dark:text-blue-400 tabular-nums">
+                  <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-cyan-400 tabular-nums">
                     {questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0}% hoàn thành
                   </span>
                 </div>
@@ -773,7 +778,7 @@ export default function ExamRoomPage() {
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <Timer className={`w-5 h-5 ${timeLeft < 300 ? "animate-pulse" : "text-blue-600 dark:text-blue-400"}`} />
+                    <Timer className={`w-5 h-5 ${timeLeft < 300 ? "animate-pulse" : "text-indigo-600 dark:text-cyan-400"}`} />
                     <span className="text-xs font-medium text-[var(--text-secondary)]">Còn lại</span>
                   </div>
                   <div className="font-mono text-2xl sm:text-3xl font-bold tabular-nums tracking-wider">
@@ -782,11 +787,11 @@ export default function ExamRoomPage() {
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="p-2 rounded-lg bg-[var(--accent-subtle)] border border-blue-200 dark:border-blue-900/60">
-                    <span className="block font-mono text-xs font-bold text-blue-600 dark:text-blue-400 tabular-nums">
+                  <div className="p-2 rounded-lg bg-[var(--accent-subtle)] border border-indigo-200 dark:border-indigo-700/60">
+                    <span className="block font-mono text-xs font-bold text-indigo-600 dark:text-cyan-400 tabular-nums">
                       {answeredCount}
                     </span>
-                    <span className="text-[11px] text-blue-700 dark:text-blue-300 font-medium">Đã làm</span>
+                    <span className="text-[11px] text-indigo-700 dark:text-indigo-300 font-medium">Đã làm</span>
                   </div>
                   <div className="p-2 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border)]">
                     <span className="block font-mono text-xs font-bold text-[var(--text-secondary)] tabular-nums">
@@ -800,6 +805,7 @@ export default function ExamRoomPage() {
                     </span>
                     <span className="text-[11px] text-amber-800 dark:text-amber-300 font-medium">Đánh dấu</span>
                   </div>
+                </div>
                 </div>
               </div>
 
@@ -824,13 +830,13 @@ export default function ExamRoomPage() {
                       "bg-[var(--bg)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--text-muted)]";
 
                     if (isAns) {
-                      stateClass = "bg-blue-600 text-white border-blue-600 font-bold";
+                      stateClass = "bg-gradient-to-br from-indigo-600 to-cyan-500 text-white border-transparent font-bold shadow-sm";
                     }
                     if (isFlag) {
                       stateClass = "bg-amber-500 text-white border-amber-500 font-bold";
                     }
                     if (isActive) {
-                      stateClass += " ring-2 ring-blue-600 ring-offset-2 dark:ring-offset-[#111827]";
+                      stateClass += " ring-2 ring-indigo-500 dark:ring-cyan-400 ring-offset-2 dark:ring-offset-[#0f1830]";
                     }
 
                     return (
@@ -838,7 +844,7 @@ export default function ExamRoomPage() {
                         key={q.id}
                         type="button"
                         onClick={() => scrollToQuestion(q.id)}
-                        className={`h-9 rounded-lg border text-xs font-mono font-semibold tabular-nums transition-colors flex items-center justify-center relative cursor-pointer ${stateClass}`}
+                        className={`h-9 rounded-lg border text-xs font-mono font-semibold tabular-nums transition-all flex items-center justify-center relative cursor-pointer ${stateClass}`}
                         title={`Chuyển tới câu ${idx + 1}`}
                       >
                         <span>{idx + 1}</span>
@@ -852,7 +858,7 @@ export default function ExamRoomPage() {
 
                 <div className="pt-3 border-t border-[var(--border)] space-y-1.5 text-[11px] text-[var(--text-secondary)]">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded bg-blue-600 shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded bg-gradient-to-r from-indigo-600 to-cyan-500 shrink-0" />
                     <span>Đã chọn đáp án ({answeredCount})</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -886,17 +892,19 @@ export default function ExamRoomPage() {
       ) : (
         /* POST-EXAM RESULTS SCREEN */
         <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
-          <div className="hallmark-surface p-6 sm:p-10 text-center space-y-6">
-            <div className="w-14 h-14 rounded-xl bg-[var(--accent-subtle)] border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 mx-auto flex items-center justify-center">
+          <div className="hallmark-surface overflow-hidden text-center">
+            <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
+            <div className="p-6 sm:p-10 space-y-6">
+            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/30 mx-auto flex items-center justify-center">
               <Award className="w-7 h-7" />
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-xs font-semibold text-[var(--text-muted)]">
+              <span className="text-xs font-semibold text-indigo-600 dark:text-cyan-400">
                 Kết quả bài thi
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] font-mono tabular-nums">
-                {serverResult?.score ?? 0}{" "}
+              <h2 className="text-3xl sm:text-4xl font-extrabold font-mono tabular-nums">
+                <span className="tech-gradient-text">{serverResult?.score ?? 0}</span>{" "}
                 <span className="text-xl text-[var(--text-muted)] font-normal">
                   / {exam.max_score} điểm
                 </span>
@@ -909,27 +917,27 @@ export default function ExamRoomPage() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2">
-              <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] text-left">
+              <div className="p-3.5 rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/25 text-left">
                 <span className="text-[11px] text-[var(--text-muted)] block">Số câu đúng</span>
                 <strong className="text-lg font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
                   {serverResult?.correctCount ?? 0}{" "}
                   <span className="text-xs font-sans text-[var(--text-muted)] font-normal">câu</span>
                 </strong>
               </div>
-              <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] text-left">
+              <div className="p-3.5 rounded-lg border border-rose-200 dark:border-rose-800/60 bg-rose-50/50 dark:bg-rose-950/25 text-left">
                 <span className="text-[11px] text-[var(--text-muted)] block">Chưa đạt tối đa</span>
                 <strong className="text-lg font-mono text-rose-600 dark:text-rose-400 tabular-nums">
                   {serverResult?.incorrectCount ?? 0}{" "}
                   <span className="text-xs font-sans text-[var(--text-muted)] font-normal">câu</span>
                 </strong>
               </div>
-              <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] text-left">
+              <div className="p-3.5 rounded-lg border border-indigo-200 dark:border-cyan-500/30 bg-[var(--accent-subtle)] text-left">
                 <span className="text-[11px] text-[var(--text-muted)] block">Tỷ lệ đúng</span>
-                <strong className="text-lg font-mono text-blue-600 dark:text-blue-400 tabular-nums">
+                <strong className="text-lg font-mono text-indigo-600 dark:text-cyan-400 tabular-nums">
                   {serverResult?.accuracy ?? 0}%
                 </strong>
               </div>
-              <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] text-left">
+              <div className="p-3.5 rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/25 text-left">
                 <span className="text-[11px] text-[var(--text-muted)] block">Thời gian làm</span>
                 <strong className="text-lg font-mono text-amber-600 dark:text-amber-400 tabular-nums">
                   {formatTime(serverResult?.timeSpentSeconds ?? 0)}
@@ -954,12 +962,13 @@ export default function ExamRoomPage() {
                 </Button>
               </Link>
             </div>
+            </div>
           </div>
 
           {/* DETAILED ANSWER KEY */}
           <div className="space-y-5">
             <div className="flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+              <BookOpen className="w-5 h-5 text-indigo-600 dark:text-cyan-400" />
               <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                 Đáp án đối chiếu &amp; Lời giải chi tiết
               </h3>
@@ -998,7 +1007,7 @@ export default function ExamRoomPage() {
                   <div key={q.id} className="p-5 sm:p-6 hallmark-surface space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[var(--text-primary)] text-[var(--bg)] tabular-nums">
+                        <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-gradient-to-r from-indigo-600 to-cyan-500 text-white tabular-nums">
                           Câu {idx + 1}
                         </span>
                         <span className="text-xs text-[var(--text-muted)]">
@@ -1084,8 +1093,8 @@ export default function ExamRoomPage() {
                     )}
 
                     {q.explanation && (
-                      <div className="p-3.5 rounded-lg bg-[var(--accent-subtle)] border border-blue-200 dark:border-blue-900/60 text-xs text-[var(--text-secondary)] space-y-1">
-                        <strong className="text-blue-700 dark:text-blue-300 block">
+                      <div className="p-3.5 rounded-lg bg-[var(--accent-subtle)] border border-indigo-200 dark:border-cyan-500/30 text-xs text-[var(--text-secondary)] space-y-1">
+                        <strong className="text-indigo-700 dark:text-cyan-300 block">
                           Lời giải chi tiết:
                         </strong>
                         <p className="leading-relaxed">{q.explanation}</p>

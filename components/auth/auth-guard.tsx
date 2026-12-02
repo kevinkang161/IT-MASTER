@@ -84,21 +84,23 @@ function AuthGuardInner({ children }: { children: React.ReactNode }) {
     (isRedirecting && (pathname === "/login" || pathname === "/register"))
   ) {
     return (
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] flex flex-col items-center justify-center p-4 font-sans transition-colors">
+      <div className="min-h-screen tech-hero-bg bg-[var(--bg)] text-[var(--text-primary)] flex flex-col items-center justify-center p-4 font-sans transition-colors">
         <div className="flex flex-col items-center max-w-sm text-center">
-          <img
-            src="/images/logo.jpg"
-            alt="IT MASTER"
-            className="w-12 h-12 rounded-xl object-cover border border-[var(--border)] mb-4"
-          />
-          <h2 className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
-            IT MASTER
+          <div className="p-[2px] rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-400 shadow-lg shadow-indigo-500/25 mb-4">
+            <img
+              src="/images/logo.jpg"
+              alt="IT MASTER"
+              className="w-12 h-12 rounded-[14px] object-cover block"
+            />
+          </div>
+          <h2 className="text-lg font-extrabold tracking-tight text-[var(--text-primary)]">
+            IT <span className="tech-gradient-text">MASTER</span>
           </h2>
           <p className="text-xs text-[var(--text-muted)] mt-1 mb-5">
             Nền tảng Học &amp; Ôn thi Tin học THPT
           </p>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text-secondary)]">
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-600 dark:text-blue-400" />
+          <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] shadow-sm text-xs text-[var(--text-secondary)]">
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-600 dark:text-cyan-400" />
             <span>Đang xác thực tài khoản...</span>
           </div>
         </div>
@@ -114,7 +116,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     <React.Suspense
       fallback={
         <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center">
-          <Loader2 className="w-6 h-6 animate-spin text-blue-600 dark:text-blue-400" />
+          <Loader2 className="w-6 h-6 animate-spin text-indigo-600 dark:text-cyan-400" />
         </div>
       }
     >

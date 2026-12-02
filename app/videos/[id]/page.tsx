@@ -49,11 +49,11 @@ export default async function VideoDetailPage({ params }: Props) {
       <main className="flex-1 hallmark-container w-full py-6 sm:py-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2 min-w-0">
-            <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0">
+            <Link href="/" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors shrink-0">
               Trang chủ
             </Link>
             <span>/</span>
-            <Link href="/videos" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0">
+            <Link href="/videos" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors shrink-0">
               Kho video
             </Link>
             <span>/</span>
@@ -64,7 +64,7 @@ export default async function VideoDetailPage({ params }: Props) {
 
           <Link
             href="/videos"
-            className="inline-flex items-center gap-1.5 font-medium text-blue-600 dark:text-blue-400 hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 font-medium text-indigo-600 dark:text-cyan-400 hover:underline shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Quay lại kho video</span>

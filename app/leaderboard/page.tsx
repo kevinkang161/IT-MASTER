@@ -15,6 +15,7 @@ import { Card } from "@/components/ui/card";
 import { MOCK_LEADERBOARD, MOCK_ACHIEVEMENTS } from "@/lib/mock-data";
 import { useAuth } from "@/lib/auth/auth-context";
 import { calculateLevel } from "@/lib/utils";
+import { TECH_ACTIVE_PILL, TECH_INACTIVE_PILL } from "@/lib/theme-styles";
 
 type Timeframe = "week" | "month" | "all";
 
@@ -116,11 +117,11 @@ export default function LeaderboardPage() {
       <main className="flex-1 hallmark-container w-full py-8 sm:py-10 space-y-8">
         {/* HEADER */}
         <div className="text-center max-w-2xl mx-auto space-y-2.5">
-          <span className="text-xs font-mono text-[var(--text-muted)]">
+          <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-cyan-400">
             Bảng vàng vinh danh · Dữ liệu minh họa kết hợp thứ hạng cá nhân
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
-            Bảng xếp hạng học sinh
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
+            Bảng xếp hạng <span className="tech-gradient-text">học sinh xuất sắc</span>
           </h1>
           <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
             Tích lũy điểm kinh nghiệm (XP) thông qua đọc bài giảng, luyện tập trắc nghiệm và hoàn thành đề thi thử.
@@ -134,10 +135,8 @@ export default function LeaderboardPage() {
               key={tf}
               type="button"
               onClick={() => setTimeframe(tf)}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors border cursor-pointer ${
-                timeframe === tf
-                  ? "bg-blue-600 text-white border-blue-600"
-                  : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all border cursor-pointer ${
+                timeframe === tf ? TECH_ACTIVE_PILL : TECH_INACTIVE_PILL
               }`}
             >
               {TIMEFRAME_META[tf].label}
@@ -148,64 +147,73 @@ export default function LeaderboardPage() {
         {/* PODIUM TOP 3 */}
         {topThree.length >= 3 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto pt-2 items-end">
-            {/* #2 Silver */}
-            <div className="order-2 md:order-1 hallmark-surface p-6 text-center space-y-3">
-              <div className="w-10 h-10 rounded-full bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border)] font-mono font-bold flex items-center justify-center mx-auto text-sm">
+            {/* #2 Silver / Cyan */}
+            <div className="order-2 md:order-1 hallmark-surface overflow-hidden text-center">
+              <div className="h-1 w-full bg-gradient-to-r from-cyan-500 to-sky-400" />
+              <div className="p-6 space-y-3">
+              <div className="w-10 h-10 rounded-full bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-700/70 font-mono font-bold flex items-center justify-center mx-auto text-sm">
                 #2
               </div>
               <img
                 src={topThree[1].avatar}
                 alt={topThree[1].name}
-                className="w-14 h-14 rounded-full mx-auto object-cover border border-[var(--border)]"
+                className="w-14 h-14 rounded-full mx-auto object-cover border-2 border-cyan-400/70"
               />
               <div>
                 <h4 className="text-sm font-bold text-[var(--text-primary)]">{topThree[1].name}</h4>
                 <span className="text-xs text-[var(--text-muted)]">{topThree[1].grade}</span>
               </div>
-              <div className="pt-2 border-t border-[var(--border)] flex items-center justify-center gap-1 font-mono font-bold text-blue-600 dark:text-blue-400 text-sm tabular-nums">
+              <div className="pt-2 border-t border-[var(--border)] flex items-center justify-center gap-1 font-mono font-bold text-cyan-600 dark:text-cyan-400 text-sm tabular-nums">
                 <Zap className="w-4 h-4 fill-current" />
                 <span>{topThree[1].xp.toLocaleString()} XP</span>
+              </div>
               </div>
             </div>
 
             {/* #1 Gold */}
-            <div className="order-1 md:order-2 hallmark-surface p-6 sm:p-7 border-amber-400 dark:border-amber-600/80 text-center space-y-3.5 relative">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 text-xs font-semibold">
+            <div className="order-1 md:order-2 hallmark-surface overflow-hidden border-amber-400/80 dark:border-amber-500/60 text-center relative shadow-lg shadow-amber-500/10">
+              <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400" />
+              <div className="p-6 sm:p-7 space-y-3.5">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 text-xs font-semibold">
                 <Trophy className="w-3.5 h-3.5" />
                 <span>Hạng 1</span>
               </div>
               <img
                 src={topThree[0].avatar}
                 alt={topThree[0].name}
-                className="w-16 h-16 rounded-full mx-auto object-cover border-2 border-amber-400"
+                className="w-16 h-16 rounded-full mx-auto object-cover border-2 border-amber-400 shadow-md shadow-amber-500/20"
               />
               <div>
                 <h4 className="text-base font-bold text-[var(--text-primary)]">{topThree[0].name}</h4>
                 <span className="text-xs text-[var(--text-muted)]">{topThree[0].grade}</span>
               </div>
-              <div className="pt-2 border-t border-[var(--border)] flex items-center justify-center gap-1 font-mono font-bold text-blue-600 dark:text-blue-400 text-base tabular-nums">
+              <div className="pt-2 border-t border-[var(--border)] flex items-center justify-center gap-1 font-mono font-bold text-indigo-600 dark:text-cyan-300 text-base tabular-nums">
                 <Zap className="w-4 h-4 fill-current" />
                 <span>{topThree[0].xp.toLocaleString()} XP</span>
               </div>
+              </div>
             </div>
 
-            {/* #3 Bronze */}
-            <div className="order-3 hallmark-surface p-6 text-center space-y-3">
-              <div className="w-10 h-10 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-mono font-bold flex items-center justify-center mx-auto text-sm">
+            {/* #3 Bronze / Violet */}
+            <div className="order-3 hallmark-surface overflow-hidden text-center">
+              <div className="h-1 w-full bg-gradient-to-r from-violet-500 to-indigo-500" />
+              <div className="p-6 space-y-3">
+              <div className="w-10 h-10 rounded-full bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-700/70 font-mono font-bold flex items-center justify-center mx-auto text-sm">
                 #3
               </div>
               <img
                 src={topThree[2].avatar}
                 alt={topThree[2].name}
-                className="w-14 h-14 rounded-full mx-auto object-cover border border-[var(--border)]"
+                className="w-14 h-14 rounded-full mx-auto object-cover border-2 border-violet-400/70"
               />
               <div>
                 <h4 className="text-sm font-bold text-[var(--text-primary)]">{topThree[2].name}</h4>
                 <span className="text-xs text-[var(--text-muted)]">{topThree[2].grade}</span>
               </div>
-              <div className="pt-2 border-t border-[var(--border)] flex items-center justify-center gap-1 font-mono font-bold text-blue-600 dark:text-blue-400 text-sm tabular-nums">
+              <div className="pt-2 border-t border-[var(--border)] flex items-center justify-center gap-1 font-mono font-bold text-violet-600 dark:text-violet-400 text-sm tabular-nums">
                 <Zap className="w-4 h-4 fill-current" />
                 <span>{topThree[2].xp.toLocaleString()} XP</span>
+              </div>
               </div>
             </div>
           </div>
@@ -213,6 +221,7 @@ export default function LeaderboardPage() {
 
         {/* FULL LEADERBOARD TABLE */}
         <div className="hallmark-surface overflow-hidden max-w-4xl mx-auto">
+          <div className="h-1 w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
           <div className="p-4 sm:px-6 border-b border-[var(--border)] flex items-center justify-between gap-3">
             <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
               {TIMEFRAME_META[timeframe].heading}
@@ -230,7 +239,7 @@ export default function LeaderboardPage() {
                 key={item.id}
                 className={`p-4 sm:px-6 flex items-center justify-between gap-4 transition-colors ${
                   item.isCurrentUser
-                    ? "bg-[var(--accent-subtle)]/70"
+                    ? "bg-gradient-to-r from-indigo-50/90 to-cyan-50/70 dark:from-indigo-950/60 dark:to-cyan-950/40"
                     : "hover:bg-[var(--bg-subtle)]/60"
                 }`}
               >
@@ -263,7 +272,7 @@ export default function LeaderboardPage() {
                     <Flame className="w-3.5 h-3.5 fill-current" />
                     <span>{item.streak} ngày</span>
                   </div>
-                  <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-mono font-bold tabular-nums">
+                  <div className="flex items-center gap-1 text-indigo-600 dark:text-cyan-400 font-mono font-bold tabular-nums">
                     <Zap className="w-3.5 h-3.5 fill-current" />
                     <span>{item.xp.toLocaleString()} XP</span>
                   </div>

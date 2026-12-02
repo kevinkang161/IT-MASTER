@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useAuth } from "@/lib/auth/auth-context";
+import { TECH_INPUT_FOCUS, TECH_LINK } from "@/lib/theme-styles";
 
 function LoginForm() {
   const router = useRouter();
@@ -63,30 +64,32 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans transition-colors relative">
+    <div className="min-h-screen tech-hero-bg bg-[var(--bg)] text-[var(--text-primary)] flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans transition-colors relative">
       <div className="absolute top-6 right-6">
         <ThemeToggle />
       </div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center px-4">
         <Link href="/" className="inline-flex items-center gap-2.5 mb-4">
-          <img
-            src="/images/logo.jpg"
-            alt="IT Master Logo"
-            className="w-9 h-9 rounded-lg object-cover border border-[var(--border)] shrink-0"
-          />
-          <span className="text-xl font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap">
-            IT MASTER
+          <div className="p-[2px] rounded-xl bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-400 shadow-md shadow-indigo-500/25">
+            <img
+              src="/images/logo.jpg"
+              alt="IT Master Logo"
+              className="w-9 h-9 rounded-[10px] object-cover block"
+            />
+          </div>
+          <span className="text-xl font-extrabold tracking-tight text-[var(--text-primary)] whitespace-nowrap">
+            IT <span className="tech-gradient-text">MASTER</span>
           </span>
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
           Đăng nhập vào hệ thống
         </h1>
         <p className="mt-2 text-xs sm:text-sm text-[var(--text-secondary)]">
           Chưa có tài khoản?{" "}
           <Link
             href={`/register${redirectUrl !== "/dashboard" ? `?redirect=${encodeURIComponent(redirectUrl)}` : ""}`}
-            className="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+            className={`font-semibold ${TECH_LINK} hover:underline`}
           >
             Đăng ký học sinh mới
           </Link>
@@ -95,8 +98,8 @@ function LoginForm() {
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md px-4">
         {isRequired && (
-          <div className="mb-4 p-3.5 rounded-xl bg-[var(--accent-subtle)] border border-blue-200 dark:border-blue-800/80 text-[var(--text-primary)] text-xs sm:text-sm flex items-start gap-3">
-            <div className="p-1.5 rounded-lg bg-blue-600 text-white shrink-0 mt-0.5">
+          <div className="mb-4 p-3.5 rounded-xl bg-[var(--accent-subtle)] border border-indigo-200 dark:border-cyan-500/30 text-[var(--text-primary)] text-xs sm:text-sm flex items-start gap-3">
+            <div className="p-1.5 rounded-lg bg-gradient-to-br from-indigo-600 to-cyan-500 text-white shrink-0 mt-0.5">
               <BookmarkCheck className="w-4 h-4" />
             </div>
             <div className="space-y-0.5">
@@ -110,11 +113,13 @@ function LoginForm() {
           </div>
         )}
 
-        <div className="p-6 sm:p-8 hallmark-surface">
+        <div className="hallmark-surface overflow-hidden">
+          <div className="h-1 w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
+          <div className="p-6 sm:p-8">
           <div className="grid grid-cols-2 p-1 mb-6 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-lg text-xs font-semibold">
             <button
               type="button"
-              className="py-2 text-center rounded-md bg-[var(--surface)] text-[var(--text-primary)] shadow-sm font-semibold"
+              className="py-2 text-center rounded-md bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-sm font-semibold"
             >
               Đăng nhập
             </button>
@@ -145,7 +150,7 @@ function LoginForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="hocsinh@thpt.edu.vn"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text-primary)] rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
+                  className={`w-full pl-10 pr-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text-primary)] rounded-lg transition-colors ${TECH_INPUT_FOCUS}`}
                   required
                 />
               </div>
@@ -158,7 +163,7 @@ function LoginForm() {
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                  className={`text-xs ${TECH_LINK} hover:underline`}
                 >
                   Quên mật khẩu?
                 </Link>
@@ -170,7 +175,7 @@ function LoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text-primary)] rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
+                  className={`w-full pl-10 pr-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text-primary)] rounded-lg transition-colors ${TECH_INPUT_FOCUS}`}
                 />
               </div>
             </div>
@@ -195,6 +200,7 @@ function LoginForm() {
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Học thử — Tài khoản Mẫu (Giới hạn 3 bài)</span>
             </Button>
+          </div>
           </div>
         </div>
       </div>

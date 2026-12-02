@@ -23,11 +23,11 @@ export function DemoTrialBanner({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`bg-amber-50 dark:bg-amber-950/30 border-b border-amber-200 dark:border-amber-900/60 py-2 text-xs text-[var(--text-primary)] transition-colors ${className}`}
+      className={`bg-gradient-to-r from-indigo-50 via-sky-50 to-cyan-50 dark:from-indigo-950/60 dark:via-slate-900/80 dark:to-cyan-950/50 border-b border-indigo-200/80 dark:border-cyan-500/25 py-2 text-xs text-[var(--text-primary)] transition-colors ${className}`}
     >
       <div className="hallmark-container flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-semibold border border-amber-300 dark:border-amber-800">
+          <span className="inline-flex items-center px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-cyan-300 font-semibold border border-indigo-200 dark:border-cyan-500/30">
             Chế độ học thử
           </span>
           <span className="text-[var(--text-secondary)]">
@@ -138,7 +138,7 @@ export function DemoLockedCard({
       <div>
         <Link
           href={itemType === "đề thi" ? "/exams" : "/learning"}
-          className="text-xs font-medium text-[var(--text-muted)] hover:text-blue-600 dark:hover:text-blue-400 transition underline underline-offset-4"
+          className="text-xs font-medium text-[var(--text-muted)] hover:text-indigo-600 dark:hover:text-cyan-400 transition underline underline-offset-4"
         >
           Quay lại danh sách {itemType}
         </Link>

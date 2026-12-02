@@ -28,6 +28,7 @@ import { useAuth } from "@/lib/auth/auth-context";
 import { calculateLevel } from "@/lib/utils";
 import { getUserProgress, UserProgressData } from "@/lib/progress";
 import { MOCK_LESSONS, MOCK_EXAMS, MOCK_ACHIEVEMENTS } from "@/lib/mock-data";
+import { getGradeTheme, TECH_LINK } from "@/lib/theme-styles";
 
 export default function StudentDashboardPage() {
   const { user, isAdmin } = useAuth();
@@ -118,32 +119,36 @@ export default function StudentDashboardPage() {
 
       <main className="flex-1 hallmark-container w-full py-8 sm:py-10 space-y-8">
         {/* TOP SUMMARY HEADER */}
-        <div className="hallmark-surface p-6 sm:p-8 space-y-6">
+        <div className="hallmark-surface overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
+          <div className="p-6 sm:p-8 space-y-6">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-center gap-4 sm:gap-5">
               <div className="relative shrink-0">
-                <img
-                  src={
-                    user?.avatar_url ||
-                    "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&h=200&q=80"
-                  }
-                  alt={user?.full_name || "Học sinh"}
-                  className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl object-cover border border-[var(--border)]"
-                />
-                <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded bg-blue-600 text-white text-[11px] font-mono font-bold">
+                <div className="p-[2px] rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-400 shadow-md shadow-indigo-500/20">
+                  <img
+                    src={
+                      user?.avatar_url ||
+                      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&h=200&q=80"
+                    }
+                    alt={user?.full_name || "Học sinh"}
+                    className="w-16 h-16 sm:w-18 sm:h-18 rounded-[14px] object-cover block"
+                  />
+                </div>
+                <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-[11px] font-mono font-bold shadow-sm">
                   Cấp {xpStats.level}
                 </span>
               </div>
 
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                  <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
                     {user ? `Xin chào, ${user.full_name}` : "Bảng học tập tổng quan"}
                   </h1>
                   {user && (
-                    <Badge variant="primary" className="font-mono">
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold border ${getGradeTheme(user.grade_level || 12).badgeClass}`}>
                       Lớp {user.grade_level || 12}
-                    </Badge>
+                    </span>
                   )}
                   {isAdmin && (
                     <Badge variant="success">Quản trị viên</Badge>
@@ -177,7 +182,7 @@ export default function StudentDashboardPage() {
           <div className="pt-5 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
             <div className="sm:col-span-2 space-y-2">
               <div className="flex justify-between text-xs font-medium">
-                <span className="text-blue-600 dark:text-blue-400 flex items-center gap-1.5 font-semibold">
+                <span className="text-indigo-600 dark:text-cyan-400 flex items-center gap-1.5 font-semibold">
                   <Zap className="w-3.5 h-3.5 fill-current" />
                   <span>Tiến độ thăng Cấp {xpStats.level + 1}</span>
                 </span>
@@ -195,21 +200,24 @@ export default function StudentDashboardPage() {
               </div>
               <Link
                 href="/leaderboard"
-                className="flex items-center gap-1.5 bg-[var(--bg-subtle)] border border-[var(--border)] px-3 py-1.5 rounded-lg font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                className="flex items-center gap-1.5 bg-[var(--bg-subtle)] border border-[var(--border)] hover:border-indigo-300 dark:hover:border-cyan-500/40 px-3 py-1.5 rounded-lg font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                <Trophy className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <Trophy className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
                 <span>Bảng vàng</span>
               </Link>
             </div>
+          </div>
           </div>
         </div>
 
         {/* 4 REAL STAT CARDS */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <Card className="p-5">
+          <Card className="overflow-hidden relative">
+            <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 to-blue-500" />
+            <div className="p-5">
             <div className="flex items-center justify-between text-[var(--text-muted)] mb-2">
               <span className="text-xs font-medium">Bài học hoàn thành</span>
-              <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             </div>
             <div className="text-2xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
               {lessonsCompleted} / {totalLessons}
@@ -217,9 +225,12 @@ export default function StudentDashboardPage() {
             <div className="text-xs text-[var(--text-muted)] mt-1">
               Đạt {lessonPercent}% lộ trình bài giảng
             </div>
+            </div>
           </Card>
 
-          <Card className="p-5">
+          <Card className="overflow-hidden relative">
+            <div className="h-[3px] w-full bg-gradient-to-r from-emerald-500 to-teal-400" />
+            <div className="p-5">
             <div className="flex items-center justify-between text-[var(--text-muted)] mb-2">
               <span className="text-xs font-medium">Câu hỏi đã luyện</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -230,9 +241,12 @@ export default function StudentDashboardPage() {
             <div className="text-xs text-[var(--text-secondary)] mt-1">
               {accuracyRate !== null ? `Tỷ lệ đúng: ${accuracyRate}%` : "Chưa có dữ liệu luyện tập"}
             </div>
+            </div>
           </Card>
 
-          <Card className="p-5">
+          <Card className="overflow-hidden relative">
+            <div className="h-[3px] w-full bg-gradient-to-r from-amber-500 to-orange-400" />
+            <div className="p-5">
             <div className="flex items-center justify-between text-[var(--text-muted)] mb-2">
               <span className="text-xs font-medium">Điểm thi thử TB</span>
               <GraduationCap className="w-4 h-4 text-amber-600 dark:text-amber-400" />
@@ -243,18 +257,22 @@ export default function StudentDashboardPage() {
             <div className="text-xs text-[var(--text-muted)] mt-1">
               {examCount > 0 ? `Dựa trên ${examCount} lượt thi` : "Chưa có lượt thi nào"}
             </div>
+            </div>
           </Card>
 
-          <Card className="p-5">
+          <Card className="overflow-hidden relative">
+            <div className="h-[3px] w-full bg-gradient-to-r from-cyan-500 to-sky-400" />
+            <div className="p-5">
             <div className="flex items-center justify-between text-[var(--text-muted)] mb-2">
               <span className="text-xs font-medium">Tổng điểm kinh nghiệm</span>
-              <Zap className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <Zap className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             </div>
             <div className="text-2xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
               {userXp.toLocaleString()} XP
             </div>
             <div className="text-xs text-[var(--text-muted)] mt-1">
               Hiện tại ở Cấp {xpStats.level}
+            </div>
             </div>
           </Card>
         </div>
@@ -264,13 +282,14 @@ export default function StudentDashboardPage() {
           {/* LEFT 2 COLS */}
           <div className="lg:col-span-2 space-y-8">
             {/* NEXT RECOMMENDED LESSON */}
-            <Card className="overflow-hidden border-blue-200 dark:border-blue-900/70">
-              <CardHeader className="border-b border-[var(--border)] pb-4 bg-[var(--accent-subtle)]/50">
+            <Card className="overflow-hidden border-indigo-200 dark:border-cyan-500/30">
+              <div className={`h-1 w-full bg-gradient-to-r ${getGradeTheme(nextLesson.grade_id).barGradient}`} />
+              <CardHeader className="border-b border-[var(--border)] pb-4 bg-gradient-to-r from-indigo-50/80 via-sky-50/50 to-cyan-50/70 dark:from-indigo-950/50 dark:via-slate-900/50 dark:to-cyan-950/35">
                 <div className="flex items-center justify-between">
                   <Badge variant="primary">
                     {lessonsCompleted > 0 ? "Bài học tiếp theo" : "Bắt đầu học"}
                   </Badge>
-                  <span className="text-xs font-mono text-[var(--text-muted)]">
+                  <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded border ${getGradeTheme(nextLesson.grade_id).badgeClass}`}>
                     Khối lớp {nextLesson.grade_id}
                   </span>
                 </div>
@@ -305,7 +324,7 @@ export default function StudentDashboardPage() {
                 </h2>
                 <Link
                   href="/learning"
-                  className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                  className={`text-xs font-semibold ${TECH_LINK} hover:underline`}
                 >
                   Xem tất cả ({MOCK_LESSONS.length})
                 </Link>
@@ -314,16 +333,17 @@ export default function StudentDashboardPage() {
               <div className="space-y-3">
                 {MOCK_LESSONS.slice(0, 4).map((lesson) => {
                   const done = progressData.completedLessons.includes(lesson.slug);
+                  const gradeTheme = getGradeTheme(lesson.grade_id);
                   return (
                     <Card
                       key={lesson.id}
-                      className="p-4 hallmark-surface-hover flex items-center justify-between gap-4"
+                      className={`p-4 hallmark-surface-hover flex items-center justify-between gap-4 ${gradeTheme.cardHoverBorder}`}
                     >
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="text-[10px] font-mono">
+                          <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded border ${gradeTheme.badgeClass}`}>
                             Lớp {lesson.grade_id}
-                          </Badge>
+                          </span>
                           <Badge variant={done ? "success" : "primary"} className="text-[10px]">
                             {done
                               ? "Đã hoàn thành"
@@ -334,7 +354,7 @@ export default function StudentDashboardPage() {
                               : "Nâng cao"}
                           </Badge>
                         </div>
-                        <h4 className="text-sm font-bold text-[var(--text-primary)] hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate">
+                        <h4 className="text-sm font-bold text-[var(--text-primary)] hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors truncate">
                           <Link href={`/learning/${lesson.slug}`}>{lesson.title}</Link>
                         </h4>
                         <p className="text-xs text-[var(--text-secondary)] line-clamp-1">
@@ -362,22 +382,26 @@ export default function StudentDashboardPage() {
                 </h2>
                 <Link
                   href="/exams"
-                  className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                  className={`text-xs font-semibold ${TECH_LINK} hover:underline`}
                 >
                   Vào phòng thi
                 </Link>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {MOCK_EXAMS.slice(0, 2).map((exam) => (
-                  <Card key={exam.id} className="p-5 flex flex-col justify-between">
+                {MOCK_EXAMS.slice(0, 2).map((exam) => {
+                  const examTheme = getGradeTheme(exam.grade_id);
+                  return (
+                  <Card key={exam.id} className={`overflow-hidden flex flex-col justify-between hallmark-surface-hover ${examTheme.cardHoverBorder}`}>
+                    <div className={`h-[3px] w-full bg-gradient-to-r ${examTheme.barGradient}`} />
+                    <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <Badge variant="primary" className="font-mono">
+                        <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded border ${examTheme.badgeClass}`}>
                           Lớp {exam.grade_id}
-                        </Badge>
+                        </span>
                         <div className="flex items-center gap-1 text-xs font-mono text-[var(--text-muted)] tabular-nums">
-                          <Timer className="w-3.5 h-3.5" />
+                          <Timer className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                           <span>{exam.duration_minutes} phút</span>
                         </div>
                       </div>
@@ -400,8 +424,10 @@ export default function StudentDashboardPage() {
                         </Button>
                       </Link>
                     </div>
+                    </div>
                   </Card>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -410,7 +436,7 @@ export default function StudentDashboardPage() {
           <div className="space-y-6">
             <Card className="p-5">
               <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2 mb-4">
-                <Target className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <Target className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
                 <span>Mục tiêu học tập</span>
               </h3>
 
@@ -422,7 +448,7 @@ export default function StudentDashboardPage() {
                   >
                     <div className="flex justify-between gap-2 font-semibold">
                       <span className="text-[var(--text-primary)]">{goal.title}</span>
-                      <span className="text-blue-600 dark:text-blue-400 font-mono shrink-0">
+                      <span className="text-indigo-600 dark:text-cyan-400 font-mono shrink-0">
                         {goal.reward}
                       </span>
                     </div>
@@ -449,7 +475,7 @@ export default function StudentDashboardPage() {
                 </h3>
                 <Link
                   href="/leaderboard"
-                  className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                  className={`text-xs font-semibold ${TECH_LINK} hover:underline`}
                 >
                   Xem tất cả
                 </Link>

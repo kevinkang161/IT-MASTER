@@ -22,6 +22,7 @@ import { CodeViewer } from "@/components/ui/code-viewer";
 import { useAuth } from "@/lib/auth/auth-context";
 import { isLessonUnlockedForUser } from "@/lib/trial-limits";
 import { MOCK_GRADES, MOCK_LESSONS, TEXTBOOK_SUMMARIES } from "@/lib/mock-data";
+import { getGradeTheme, TECH_ACTIVE_PILL, TECH_INACTIVE_PILL, TECH_INPUT_FOCUS } from "@/lib/theme-styles";
 
 function LearningContent() {
   const { isDemo } = useAuth();
@@ -85,16 +86,16 @@ function LearningContent() {
         {/* HEADER SECTION */}
         <div className="space-y-3 pb-6 border-b border-[var(--border)]">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="text-xs font-mono text-[var(--text-muted)]">
+            <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-cyan-400">
               Chương trình GDPT 2018 · SGK Kết nối tri thức
             </span>
-            <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-[var(--border)] rounded-lg text-xs font-semibold">
+            <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-[var(--border)] rounded-lg text-xs font-semibold shadow-sm">
               <button
                 type="button"
                 onClick={() => setViewMode("lessons")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all cursor-pointer ${
                   viewMode === "lessons"
-                    ? "bg-blue-600 text-white"
+                    ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-sm"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -104,9 +105,9 @@ function LearningContent() {
               <button
                 type="button"
                 onClick={() => setViewMode("summaries")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all cursor-pointer ${
                   viewMode === "summaries"
-                    ? "bg-blue-600 text-white"
+                    ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-sm"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -116,7 +117,7 @@ function LearningContent() {
             </div>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
             {viewMode === "lessons"
               ? "Thư viện bài học Tin học THPT"
               : "Sổ tay tóm tắt trọng tâm SGK Kết nối tri thức"}
@@ -134,28 +135,27 @@ function LearningContent() {
             <button
               type="button"
               onClick={() => setSelectedGrade("all")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer border ${
-                selectedGrade === "all"
-                  ? "bg-blue-600 text-white border-blue-600 font-semibold"
-                  : "bg-[var(--bg-subtle)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text-primary)]"
+              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap cursor-pointer border ${
+                selectedGrade === "all" ? TECH_ACTIVE_PILL : TECH_INACTIVE_PILL
               }`}
             >
               Tất cả các khối
             </button>
-            {MOCK_GRADES.map((grade) => (
-              <button
-                type="button"
-                key={grade.id}
-                onClick={() => setSelectedGrade(grade.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer border ${
-                  selectedGrade === grade.id
-                    ? "bg-blue-600 text-white border-blue-600 font-semibold"
-                    : "bg-[var(--bg-subtle)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {grade.name}
-              </button>
-            ))}
+            {MOCK_GRADES.map((grade) => {
+              const gradeTheme = getGradeTheme(grade.id);
+              return (
+                <button
+                  type="button"
+                  key={grade.id}
+                  onClick={() => setSelectedGrade(grade.id)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap cursor-pointer border ${
+                    selectedGrade === grade.id ? gradeTheme.activeTab : TECH_INACTIVE_PILL
+                  }`}
+                >
+                  {grade.name}
+                </button>
+              );
+            })}
           </div>
 
           <div className="relative w-full sm:w-72">
@@ -165,7 +165,7 @@ function LearningContent() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm kiếm chủ đề, bài học..."
-              className="w-full pl-10 pr-3.5 py-2 text-xs sm:text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
+              className={`w-full pl-10 pr-3.5 py-2 text-xs sm:text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors ${TECH_INPUT_FOCUS}`}
             />
           </div>
         </div>
@@ -176,18 +176,20 @@ function LearningContent() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredLessons.map((lesson) => {
                 const isUnlocked = isLessonUnlockedForUser(lesson.slug, isDemo);
+                const gradeTheme = getGradeTheme(lesson.grade_id);
                 return (
                   <Card
                     key={lesson.id}
-                    className={`hallmark-surface-hover flex flex-col justify-between ${
-                      !isUnlocked ? "border-amber-300 dark:border-amber-800/80" : ""
+                    className={`hallmark-surface-hover overflow-hidden flex flex-col justify-between ${
+                      !isUnlocked ? "border-amber-300 dark:border-amber-800/80" : gradeTheme.cardHoverBorder
                     }`}
                   >
+                    <div className={`h-[3px] w-full bg-gradient-to-r ${gradeTheme.barGradient}`} />
                     <CardHeader>
                       <div className="flex items-center justify-between mb-2">
-                        <Badge variant="primary" className="font-mono">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold border ${gradeTheme.badgeClass}`}>
                           Lớp {lesson.grade_id}
-                        </Badge>
+                        </span>
                         {!isUnlocked ? (
                           <Badge variant="warning">
                             <Lock className="w-3 h-3" />
@@ -295,17 +297,22 @@ function LearningContent() {
                         Hệ thống {summary.totalLessons} bài học chuẩn ma trận kiến thức GDPT 2018
                       </p>
                     </div>
-                    <Badge variant="primary" className="font-mono shrink-0">
+                    <Badge
+                      variant={summary.gradeId === 10 ? "cyan" : summary.gradeId === 12 ? "violet" : "primary"}
+                      className="font-mono shrink-0"
+                    >
                       Khối {summary.gradeId}
                     </Badge>
                   </div>
 
                   <div className="space-y-6">
                     {summary.themes.map((theme) => (
-                      <Card key={theme.id} className="p-6 sm:p-8 space-y-6">
+                      <Card key={theme.id} className="overflow-hidden">
+                        <div className={`h-[3px] w-full bg-gradient-to-r ${getGradeTheme(summary.gradeId).barGradient}`} />
+                        <div className="p-6 sm:p-8 space-y-6">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
                           <div>
-                            <span className="text-xs font-mono font-semibold text-blue-600 dark:text-blue-400">
+                            <span className={`text-xs font-mono font-semibold ${getGradeTheme(summary.gradeId).accentText}`}>
                               {theme.lessonsRange}
                             </span>
                             <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] mt-0.5">
@@ -360,6 +367,7 @@ function LearningContent() {
                             />
                           </div>
                         )}
+                        </div>
                       </Card>
                     ))}
                   </div>

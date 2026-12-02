@@ -28,6 +28,7 @@ import {
 import { MOCK_LESSONS, MOCK_QUESTIONS, MOCK_EXAMS } from "@/lib/mock-data";
 import { isLessonUnlockedForUser } from "@/lib/trial-limits";
 import { DemoLockedCard } from "@/components/auth/demo-trial-banner";
+import { getGradeTheme, TECH_LINK } from "@/lib/theme-styles";
 
 export default function SingleLessonPage() {
   const params = useParams();
@@ -113,6 +114,8 @@ export default function SingleLessonPage() {
     setIsSaved(updated.savedLessons.includes(lesson.slug));
   };
 
+  const gradeTheme = getGradeTheme(lesson.grade_id);
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)] transition-colors">
       <Navbar />
@@ -122,7 +125,7 @@ export default function SingleLessonPage() {
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/learning"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors`}
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Quay lại thư viện bài học</span>
@@ -143,11 +146,13 @@ export default function SingleLessonPage() {
         </div>
 
         {/* LESSON HEADER */}
-        <div className="hallmark-surface p-6 sm:p-8 space-y-4">
+        <div className="hallmark-surface overflow-hidden">
+          <div className={`h-1 w-full bg-gradient-to-r ${gradeTheme.barGradient}`} />
+          <div className="p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="primary" className="font-mono">
+            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold border ${gradeTheme.badgeClass}`}>
               Khối Lớp {lesson.grade_id}
-            </Badge>
+            </span>
             <Badge
               variant={
                 lesson.difficulty === "co_ban"
@@ -198,6 +203,7 @@ export default function SingleLessonPage() {
               </Button>
             )}
           </div>
+          </div>
         </div>
 
         {/* 2-COL READING LAYOUT */}
@@ -205,14 +211,14 @@ export default function SingleLessonPage() {
           {/* MAIN ARTICLE (3 COLS) */}
           <div className="lg:col-span-3 space-y-8">
             {/* LEARNING OBJECTIVES */}
-            <div className="p-5 sm:p-6 rounded-xl bg-[var(--accent-subtle)] border border-blue-200 dark:border-blue-900/70 space-y-3">
-              <h3 className="text-sm font-bold text-[var(--text-primary)]">
+            <div className="p-5 sm:p-6 rounded-xl bg-gradient-to-br from-indigo-50/90 via-sky-50/70 to-cyan-50/80 dark:from-indigo-950/50 dark:via-slate-900/60 dark:to-cyan-950/35 border border-indigo-200/80 dark:border-cyan-500/25 space-y-3">
+              <h3 className="text-sm font-bold text-indigo-950 dark:text-cyan-200">
                 Mục tiêu bài học
               </h3>
               <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
                 {lesson.learning_objectives.map((obj, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0 mt-0.5" />
                     <span>{obj}</span>
                   </li>
                 ))}
@@ -251,7 +257,7 @@ export default function SingleLessonPage() {
             {sampleQuestion && sampleQuestion.options && sampleQuestion.options.length > 0 && (
               <Card className="p-6 sm:p-8">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="p-1.5 rounded-lg bg-[var(--accent-subtle)] text-blue-600 dark:text-blue-400">
+                  <div className="p-1.5 rounded-lg bg-[var(--accent-subtle)] text-indigo-600 dark:text-cyan-400 border border-indigo-200/70 dark:border-cyan-500/30">
                     <HelpCircle className="w-4 h-4" />
                   </div>
                   <h3 className="text-base font-bold text-[var(--text-primary)]">
@@ -270,7 +276,7 @@ export default function SingleLessonPage() {
                         key={opt.id}
                         className={`flex items-center justify-between p-3.5 rounded-lg border text-xs sm:text-sm cursor-pointer transition-colors ${
                           quizAnswer === opt.id
-                            ? "bg-[var(--accent-subtle)] border-blue-600 dark:border-blue-500 text-[var(--text-primary)] font-semibold"
+                            ? "bg-[var(--accent-subtle)] border-indigo-600 dark:border-cyan-400 text-[var(--text-primary)] font-semibold"
                             : "bg-[var(--bg-subtle)] border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                         }`}
                       >
@@ -282,7 +288,7 @@ export default function SingleLessonPage() {
                             checked={quizAnswer === opt.id}
                             onChange={() => setQuizAnswer(opt.id)}
                             disabled={quizSubmitted}
-                            className="w-4 h-4 text-blue-600 focus:ring-blue-600"
+                            className="w-4 h-4 accent-indigo-600 dark:accent-cyan-400"
                           />
                           <span>{opt.content}</span>
                         </div>
@@ -361,7 +367,7 @@ export default function SingleLessonPage() {
                     href={`/learning/${l.slug}`}
                     className={`block p-2.5 rounded-lg transition-colors border ${
                       l.slug === lesson.slug
-                        ? "bg-[var(--accent-subtle)] text-blue-700 dark:text-blue-300 font-semibold border-blue-200 dark:border-blue-800"
+                        ? "bg-[var(--accent-subtle)] text-indigo-700 dark:text-cyan-300 font-semibold border-indigo-200 dark:border-cyan-500/40"
                         : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -374,10 +380,12 @@ export default function SingleLessonPage() {
               </div>
             </Card>
 
-            <Card className="p-5 space-y-3">
-              <span className="text-xs font-mono text-blue-600 dark:text-blue-400 font-semibold">
-                Kiểm tra Khối {matchingExam.grade_id}
-              </span>
+            <Card className="overflow-hidden">
+              <div className={`h-[3px] w-full bg-gradient-to-r ${getGradeTheme(matchingExam.grade_id).barGradient}`} />
+              <div className="p-5 space-y-3">
+                <span className={`text-xs font-mono font-semibold ${TECH_LINK}`}>
+                  Kiểm tra Khối {matchingExam.grade_id}
+                </span>
               <h4 className="text-sm font-bold text-[var(--text-primary)]">
                 {matchingExam.title}
               </h4>
@@ -390,6 +398,7 @@ export default function SingleLessonPage() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Button>
               </Link>
+              </div>
             </Card>
           </div>
         </div>

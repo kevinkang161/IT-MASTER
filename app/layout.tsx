@@ -67,7 +67,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${beVietnam.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen flex flex-col selection:bg-blue-600 selection:text-white`} suppressHydrationWarning>
+      <body className={`${beVietnam.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white dark:selection:bg-cyan-400 dark:selection:text-slate-950`} suppressHydrationWarning>
         <AuthProvider>
           <AuthGuard>{children}</AuthGuard>
         </AuthProvider>

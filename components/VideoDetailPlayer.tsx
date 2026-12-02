@@ -7,6 +7,7 @@ import {
   VideoSplitWorkspace,
   STORAGE_COMPLETED_VIDEOS_KEY,
 } from "@/components/VideoSplitWorkspace";
+import { getGradeTheme } from "@/lib/theme-styles";
 
 export function VideoDetailPlayer({ video }: { video: VideoItem }) {
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
@@ -32,12 +33,15 @@ export function VideoDetailPlayer({ video }: { video: VideoItem }) {
     }
   };
 
+  const gradeTheme = getGradeTheme(video.grade);
+
   return (
     <div className="w-full hallmark-surface overflow-hidden flex flex-col">
+      <div className={`h-1 w-full bg-gradient-to-r ${gradeTheme.barGradient}`} />
       {/* TOP HEADER */}
       <div className="px-4 sm:px-6 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3 bg-[var(--surface)]">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border)] shrink-0">
+          <span className={`font-mono text-xs font-semibold px-2.5 py-1 rounded-md border shrink-0 ${gradeTheme.badgeClass}`}>
             Lớp {video.grade} · {video.track}
           </span>
           <h1 className="font-bold text-sm sm:text-base text-[var(--text-primary)] truncate max-w-xl">

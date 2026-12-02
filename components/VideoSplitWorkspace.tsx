@@ -124,7 +124,7 @@ export function VideoSplitWorkspace({
         <div className="flex-1 flex flex-col p-4 sm:p-5 bg-[var(--surface)] overflow-y-auto">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--border)]">
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <Clock className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
               <h4 className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
                 Mốc nội dung bài học
               </h4>
@@ -143,9 +143,9 @@ export function VideoSplitWorkspace({
                     key={`${chap.time}-${idx}`}
                     type="button"
                     onClick={() => handleSeekChapter(chap, idx)}
-                    className={`w-full flex items-center justify-between p-2.5 sm:p-3 rounded-lg text-left transition-colors cursor-pointer border ${
+                    className={`w-full flex items-center justify-between p-2.5 sm:p-3 rounded-lg text-left transition-all cursor-pointer border ${
                       isCurrent
-                        ? "bg-[var(--accent-subtle)] border-blue-500/70 text-[var(--text-primary)]"
+                        ? "bg-[var(--accent-subtle)] border-indigo-400 dark:border-cyan-400/60 text-[var(--text-primary)] shadow-sm"
                         : "bg-[var(--bg-subtle)] hover:bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -153,8 +153,8 @@ export function VideoSplitWorkspace({
                       <span
                         className={`font-mono text-xs font-semibold px-2 py-0.5 rounded shrink-0 tabular-nums border ${
                           isCurrent
-                            ? "bg-blue-600 text-white border-blue-600"
-                            : "bg-[var(--surface)] text-blue-600 dark:text-blue-400 border-[var(--border)]"
+                            ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent"
+                            : "bg-[var(--surface)] text-indigo-600 dark:text-cyan-400 border-[var(--border)]"
                         }`}
                       >
                         {chap.time}
@@ -166,7 +166,7 @@ export function VideoSplitWorkspace({
 
                     <div className="shrink-0 pl-2">
                       {isCurrent ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-600 dark:text-cyan-400">
                           <Play className="w-3 h-3 fill-current" />
                           <span className="hidden sm:inline">Đang phát</span>
                         </span>
@@ -256,7 +256,7 @@ export function VideoSplitWorkspace({
 
                       if (!isSubmitted && isThisSelected) {
                         optionStyle =
-                          "bg-[var(--accent-subtle)] border-blue-600 dark:border-blue-500 text-[var(--text-primary)] font-medium";
+                          "bg-[var(--accent-subtle)] border-indigo-600 dark:border-cyan-400 text-[var(--text-primary)] font-medium";
                       } else if (isSubmitted) {
                         if (isThisCorrect) {
                           optionStyle =
@@ -285,7 +285,7 @@ export function VideoSplitWorkspace({
                                 : isSubmitted && isThisWrongSelection
                                 ? "bg-rose-600 text-white border-rose-600"
                                 : isThisSelected
-                                ? "bg-blue-600 text-white border-blue-600"
+                                ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent"
                                 : "bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)]"
                             }`}
                           >

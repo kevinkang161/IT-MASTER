@@ -22,21 +22,21 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-colors duration-150 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#090d16] disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer";
+      "inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:focus-visible:ring-cyan-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#060b19] disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer active:scale-[0.99]";
 
     const variants = {
       primary:
-        "bg-blue-600 hover:bg-blue-700 text-white border border-transparent",
+        "bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 hover:from-indigo-500 hover:via-blue-500 hover:to-cyan-400 text-white border border-indigo-500/20 shadow-[0_4px_16px_-4px_rgba(79,70,229,0.45)] hover:shadow-[0_6px_22px_-4px_rgba(6,182,212,0.45)]",
       secondary:
-        "bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900 border border-transparent",
+        "bg-slate-900 hover:bg-indigo-950 text-white dark:bg-indigo-500/20 dark:hover:bg-indigo-500/30 dark:text-cyan-200 border border-transparent dark:border-indigo-400/30",
       outline:
-        "border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)]",
+        "border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--bg-subtle)] hover:border-indigo-300 dark:hover:border-cyan-500/50 text-[var(--text-primary)]",
       ghost:
         "bg-transparent hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
       danger:
-        "bg-rose-600 hover:bg-rose-700 text-white border border-transparent",
+        "bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white border border-transparent shadow-sm shadow-rose-500/25",
       success:
-        "bg-emerald-600 hover:bg-emerald-700 text-white border border-transparent",
+        "bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white border border-transparent shadow-sm shadow-emerald-500/25",
     };
 
     const sizes = {

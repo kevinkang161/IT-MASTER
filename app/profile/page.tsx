@@ -24,6 +24,7 @@ import { Card } from "@/components/ui/card";
 import { useAuth } from "@/lib/auth/auth-context";
 import { calculateLevel } from "@/lib/utils";
 import { getUserProgress, UserProgressData } from "@/lib/progress";
+import { getGradeTheme, TECH_INPUT_FOCUS, TECH_LINK } from "@/lib/theme-styles";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -67,7 +68,7 @@ export default function ProfilePage() {
       <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)] transition-colors">
         <Navbar />
         <main className="flex-1 max-w-md w-full mx-auto px-4 py-20 text-center space-y-6">
-          <div className="w-14 h-14 rounded-xl bg-[var(--accent-subtle)] border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 mx-auto flex items-center justify-center">
+          <div className="w-14 h-14 rounded-xl bg-[var(--accent-subtle)] border border-indigo-200 dark:border-cyan-500/30 text-indigo-600 dark:text-cyan-400 mx-auto flex items-center justify-center">
             <User className="w-7 h-7" />
           </div>
           <div className="space-y-2">
@@ -105,8 +106,8 @@ export default function ProfilePage() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
           <div className="space-y-1">
-            <span className="text-xs font-mono text-[var(--text-muted)]">Hồ sơ cá nhân</span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
+            <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-cyan-400">Hồ sơ cá nhân</span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
               Thông tin học sinh &amp; Lịch sử học tập
             </h1>
           </div>
@@ -123,22 +124,26 @@ export default function ProfilePage() {
         </div>
 
         {/* PROFILE HEADER CARD */}
-        <Card className="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
-          <img
-            src={
-              user.avatar_url ||
-              "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&h=200&q=80"
-            }
-            alt={user.full_name || "Avatar"}
-            className="w-20 h-20 rounded-2xl object-cover border border-[var(--border)]"
-          />
+        <Card className="overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
+          <div className="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+          <div className="p-[2px] rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-400 shadow-md shadow-indigo-500/20 shrink-0">
+            <img
+              src={
+                user.avatar_url ||
+                "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&h=200&q=80"
+              }
+              alt={user.full_name || "Avatar"}
+              className="w-20 h-20 rounded-[14px] object-cover block"
+            />
+          </div>
 
           <div className="space-y-2 text-center sm:text-left flex-1">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <h2 className="text-xl font-bold text-[var(--text-primary)]">{user.full_name}</h2>
-              <Badge variant="primary" className="font-mono">
+              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold border ${getGradeTheme(user.grade_level || 12).badgeClass}`}>
                 Lớp {user.grade_level || 12}
-              </Badge>
+              </span>
               <Badge variant="warning" className="font-mono">
                 Cấp {xpStats.level}
               </Badge>
@@ -157,27 +162,33 @@ export default function ProfilePage() {
                   Chuỗi {user.streak_days || 1} ngày (Kỷ lục: {user.longest_streak || 1} ngày)
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400">
+              <div className="flex items-center gap-1 text-indigo-600 dark:text-cyan-400">
                 <Zap className="w-4 h-4 fill-current" />
                 <span>{(user.xp ?? 0).toLocaleString()} XP</span>
               </div>
             </div>
           </div>
+          </div>
         </Card>
 
         {/* LEARNING HISTORY SUMMARY */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Card className="p-4">
+          <Card className="overflow-hidden">
+            <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 to-blue-500" />
+            <div className="p-4">
             <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
               <span>Bài đã hoàn thành</span>
-              <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             </div>
             <div className="text-xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
               {progressData.completedLessons.length} bài
             </div>
+            </div>
           </Card>
 
-          <Card className="p-4">
+          <Card className="overflow-hidden">
+            <div className="h-[3px] w-full bg-gradient-to-r from-emerald-500 to-teal-400" />
+            <div className="p-4">
             <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
               <span>Câu hỏi đã luyện</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -185,15 +196,19 @@ export default function ProfilePage() {
             <div className="text-xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
               {progressData.totalQuestionsAnswered} câu
             </div>
+            </div>
           </Card>
 
-          <Card className="p-4">
+          <Card className="overflow-hidden">
+            <div className="h-[3px] w-full bg-gradient-to-r from-cyan-500 to-sky-400" />
+            <div className="p-4">
             <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
               <span>Lượt thi đã hoàn thành</span>
-              <GraduationCap className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <GraduationCap className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             </div>
             <div className="text-xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
               {progressData.examHistory.length} đề
+            </div>
             </div>
           </Card>
         </div>
@@ -206,7 +221,7 @@ export default function ProfilePage() {
             </h3>
             <Link
               href="/exams"
-              className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+              className={`text-xs font-semibold ${TECH_LINK} hover:underline`}
             >
               Làm thêm đề mới
             </Link>
@@ -224,7 +239,7 @@ export default function ProfilePage() {
                       Ngày làm: {item.date} · Chính xác {item.accuracy}%
                     </div>
                   </div>
-                  <div className="font-mono font-bold text-sm text-blue-600 dark:text-blue-400 shrink-0 tabular-nums">
+                  <div className="font-mono font-bold text-sm text-indigo-600 dark:text-cyan-400 shrink-0 tabular-nums">
                     {item.score} / {item.maxScore}
                   </div>
                 </div>
@@ -233,7 +248,7 @@ export default function ProfilePage() {
           ) : (
             <p className="text-xs text-[var(--text-secondary)]">
               Bạn chưa hoàn thành bài thi thử nào. Hãy vào{" "}
-              <Link href="/exams" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+              <Link href="/exams" className={`${TECH_LINK} hover:underline font-medium`}>
                 Phòng thi thử
               </Link>{" "}
               để bắt đầu.
@@ -264,7 +279,7 @@ export default function ProfilePage() {
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full p-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className={`w-full p-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] ${TECH_INPUT_FOCUS}`}
                 required
               />
             </div>
@@ -276,7 +291,7 @@ export default function ProfilePage() {
               <select
                 value={gradeLevel}
                 onChange={(e) => setGradeLevel(Number(e.target.value) as 10 | 11 | 12)}
-                className="w-full p-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className={`w-full p-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] ${TECH_INPUT_FOCUS}`}
               >
                 <option value={10}>Lớp 10 (Python &amp; Nền tảng số)</option>
                 <option value={11}>Lớp 11 (SQL &amp; Cơ sở dữ liệu)</option>

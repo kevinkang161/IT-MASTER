@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { createClient } from "@/lib/supabase/client";
+import { TECH_INPUT_FOCUS } from "@/lib/theme-styles";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -52,29 +53,33 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] flex flex-col justify-center py-12 sm:px-6 lg:px-8 transition-colors relative">
+    <div className="min-h-screen tech-hero-bg bg-[var(--bg)] text-[var(--text-primary)] flex flex-col justify-center py-12 sm:px-6 lg:px-8 transition-colors relative">
       <div className="absolute top-6 right-6">
         <ThemeToggle />
       </div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center px-4">
         <Link href="/" className="inline-flex items-center gap-2.5 mb-4">
-          <img
-            src="/images/logo.jpg"
-            alt="IT Master Logo"
-            className="w-9 h-9 rounded-lg object-cover border border-[var(--border)] shrink-0"
-          />
-          <span className="text-xl font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap">
-            IT MASTER
+          <div className="p-[2px] rounded-xl bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-400 shadow-md shadow-indigo-500/25">
+            <img
+              src="/images/logo.jpg"
+              alt="IT Master Logo"
+              className="w-9 h-9 rounded-[10px] object-cover block"
+            />
+          </div>
+          <span className="text-xl font-extrabold tracking-tight text-[var(--text-primary)] whitespace-nowrap">
+            IT <span className="tech-gradient-text">MASTER</span>
           </span>
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
           Đặt lại mật khẩu mới
         </h1>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        <Card className="p-6 sm:p-8">
+        <Card className="overflow-hidden">
+          <div className="h-1 w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
+          <div className="p-6 sm:p-8">
           {isSuccess ? (
             <div className="text-center py-4 space-y-3">
               <div className="w-12 h-12 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center">
@@ -107,7 +112,7 @@ export default function ResetPasswordPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Tối thiểu 6 ký tự"
-                    className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
+                    className={`w-full pl-10 pr-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] transition-colors ${TECH_INPUT_FOCUS}`}
                     required
                   />
                 </div>
@@ -124,7 +129,7 @@ export default function ResetPasswordPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Nhập lại mật khẩu mới"
-                    className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
+                    className={`w-full pl-10 pr-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] transition-colors ${TECH_INPUT_FOCUS}`}
                     required
                   />
                 </div>
@@ -135,6 +140,7 @@ export default function ResetPasswordPage() {
               </Button>
             </form>
           )}
+          </div>
         </Card>
       </div>
     </div>

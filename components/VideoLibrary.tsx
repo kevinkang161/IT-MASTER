@@ -20,6 +20,7 @@ import {
   STORAGE_COMPLETED_VIDEOS_KEY,
   getYouTubeId,
 } from "@/components/VideoSplitWorkspace";
+import { getGradeTheme, TECH_ACTIVE_PILL, TECH_INACTIVE_PILL, TECH_INPUT_FOCUS, TECH_LINK } from "@/lib/theme-styles";
 
 export type { VideoItem };
 
@@ -102,7 +103,7 @@ export function VideoLibrary({
         <div className="space-y-5 mb-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--border)]">
             <div className="max-w-2xl space-y-1.5">
-              <span className="text-xs font-mono text-[var(--text-muted)]">
+              <span className="text-xs font-mono text-indigo-600 dark:text-cyan-400 font-semibold">
                 SGK Kết nối tri thức
               </span>
               <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -116,7 +117,7 @@ export function VideoLibrary({
             <div className="shrink-0">
               <span className="text-xs font-mono text-[var(--text-muted)] px-3 py-1.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border)] tabular-nums">
                 Hiển thị:{" "}
-                <strong className="text-[var(--text-primary)]">
+                <strong className="text-indigo-600 dark:text-cyan-400">
                   {filteredVideos.length}/{videos.length}
                 </strong>{" "}
                 bài giảng
@@ -134,22 +135,22 @@ export function VideoLibrary({
                 { id: "12", label: "Lớp 12", count: count12 },
               ].map((tab) => {
                 const isActive = selectedGrade === tab.id;
+                const activeClass =
+                  tab.id === "all" ? TECH_ACTIVE_PILL : getGradeTheme(tab.id).activeTab;
                 return (
                   <button
                     key={tab.id}
                     type="button"
                     onClick={() => setSelectedGrade(tab.id)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap border ${
-                      isActive
-                        ? "bg-blue-600 text-white border-blue-600 font-semibold"
-                        : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer whitespace-nowrap border ${
+                      isActive ? activeClass : TECH_INACTIVE_PILL
                     }`}
                   >
                     <span>{tab.label}</span>
                     <span
                       className={`text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded tabular-nums ${
                         isActive
-                          ? "bg-blue-700 text-white"
+                          ? "bg-white/20 text-white"
                           : "bg-[var(--bg-subtle)] text-[var(--text-muted)]"
                       }`}
                     >
@@ -172,9 +173,9 @@ export function VideoLibrary({
                     key={tr.id}
                     type="button"
                     onClick={() => setSelectedTrack(tr.id)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap border ${
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap border ${
                       selectedTrack === tr.id
-                        ? "bg-[var(--text-primary)] text-[var(--bg)] border-[var(--text-primary)] font-semibold"
+                        ? "bg-indigo-600 dark:bg-cyan-500/20 text-white dark:text-cyan-200 border-indigo-600 dark:border-cyan-400/50 font-semibold shadow-sm"
                         : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--bg-subtle)]"
                     }`}
                   >
@@ -190,7 +191,7 @@ export function VideoLibrary({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Tìm kiếm bài giảng..."
-                  className="w-full pl-9 pr-7 py-1.5 text-xs sm:text-sm bg-[var(--surface)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
+                  className={`w-full pl-9 pr-7 py-1.5 text-xs sm:text-sm bg-[var(--surface)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors ${TECH_INPUT_FOCUS}`}
                 />
                 {searchQuery && (
                   <button
@@ -217,31 +218,35 @@ export function VideoLibrary({
             const isCompleted = completedVideos.includes(video.id);
             const chapterCount = video.chapters?.length || 4;
             const exerciseCount = video.exercises?.length || 3;
+            const gradeTheme = getGradeTheme(video.grade);
 
             return (
               <div
                 key={video.id}
                 onClick={() => setActiveVideo(video)}
                 className={`group hallmark-surface hallmark-surface-hover flex flex-col justify-between overflow-hidden cursor-pointer ${
-                  isCompleted ? "border-emerald-500/60 dark:border-emerald-500/40" : ""
+                  isCompleted
+                    ? "border-emerald-500/60 dark:border-emerald-500/40"
+                    : gradeTheme.cardHoverBorder
                 }`}
               >
+                <div className={`h-[3px] w-full bg-gradient-to-r ${gradeTheme.barGradient}`} />
                 {/* Clean 16:9 Thumbnail */}
-                <div className="relative aspect-video w-full bg-slate-900 overflow-hidden border-b border-[var(--border)]">
+                <div className="relative aspect-video w-full bg-[#060b19] overflow-hidden border-b border-[var(--border)]">
                   <img
                     src={thumbnailUrl}
                     alt={video.title}
                     loading="lazy"
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#060b19]/65 via-black/20 to-transparent group-hover:from-indigo-950/70 transition-colors" />
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-12 h-12 rounded-full bg-slate-900/85 group-hover:bg-blue-600 text-white flex items-center justify-center border border-white/25 transition-colors pl-0.5">
+                    <div className="w-12 h-12 rounded-full bg-[#060b19]/80 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-cyan-500 text-white flex items-center justify-center border border-white/30 group-hover:border-cyan-300/60 shadow-lg transition-all pl-0.5">
                       <Play className="w-5 h-5 fill-current" />
                     </div>
                   </div>
                   {isCompleted && (
-                    <div className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-white bg-emerald-600 px-2 py-0.5 rounded-md">
+                    <div className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-white bg-emerald-600 px-2 py-0.5 rounded-md shadow-sm">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>Đã hoàn thành</span>
                     </div>
@@ -252,14 +257,14 @@ export function VideoLibrary({
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="font-mono font-semibold text-[var(--text-muted)]">
+                      <span className={`font-mono font-semibold px-2 py-0.5 rounded border ${gradeTheme.badgeClass}`}>
                         Lớp {video.grade}
                       </span>
-                      <span className="text-blue-600 dark:text-blue-400 font-medium truncate">
+                      <span className={`${gradeTheme.accentText} font-semibold truncate`}>
                         {video.track}
                       </span>
                     </div>
-                    <h3 className="font-bold text-sm sm:text-base text-[var(--text-primary)] line-clamp-2 leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <h3 className="font-bold text-sm sm:text-base text-[var(--text-primary)] line-clamp-2 leading-snug group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors">
                       {video.title}
                     </h3>
                   </div>
@@ -275,7 +280,7 @@ export function VideoLibrary({
                         <span>{exerciseCount} câu</span>
                       </span>
                     </div>
-                    <span className="text-blue-600 dark:text-blue-400 font-semibold">
+                    <span className={`${TECH_LINK} font-semibold`}>
                       Xem bài
                     </span>
                   </div>
@@ -316,12 +321,13 @@ export function VideoLibrary({
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="w-full max-w-7xl h-[92vh] max-h-[880px] bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-xl flex flex-col"
+            className="w-full max-w-7xl h-[92vh] max-h-[880px] bg-[var(--surface)] border border-indigo-200/70 dark:border-cyan-500/30 rounded-2xl overflow-hidden shadow-2xl shadow-indigo-950/30 flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className={`h-1 w-full bg-gradient-to-r ${getGradeTheme(activeVideo.grade).barGradient} shrink-0`} />
             <div className="px-4 py-3 sm:px-6 border-b border-[var(--border)] flex items-center justify-between gap-3 bg-[var(--surface)] shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border)] shrink-0">
+                <span className={`font-mono text-xs font-semibold px-2 py-0.5 rounded border shrink-0 ${getGradeTheme(activeVideo.grade).badgeClass}`}>
                   Lớp {activeVideo.grade} · {activeVideo.track}
                 </span>
                 <h3 className="font-bold text-xs sm:text-sm text-[var(--text-primary)] truncate">
@@ -338,7 +344,7 @@ export function VideoLibrary({
                 )}
                 <Link
                   href={`/videos/${activeVideo.id}`}
-                  className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline px-2 py-1 hidden md:inline"
+                  className={`text-xs font-medium ${TECH_LINK} hover:underline px-2 py-1 hidden md:inline`}
                 >
                   Mở trang riêng
                 </Link>

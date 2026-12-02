@@ -18,6 +18,7 @@ import { useAuth } from "@/lib/auth/auth-context";
 import { isExamUnlockedForUser } from "@/lib/trial-limits";
 import { MOCK_EXAMS, MOCK_GRADES } from "@/lib/mock-data";
 import { getQuestionsForExam } from "@/lib/exam-grading";
+import { getGradeTheme, TECH_ACTIVE_PILL, TECH_INACTIVE_PILL, TECH_LINK } from "@/lib/theme-styles";
 
 function ExamsContent() {
   const { isDemo } = useAuth();
@@ -51,12 +52,12 @@ function ExamsContent() {
       <main className="flex-1 hallmark-container w-full py-8 sm:py-10 space-y-8">
         {/* HEADER */}
         <div className="space-y-2 pb-5 border-b border-[var(--border)]">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold text-indigo-600 dark:text-cyan-400">
             <span>Phòng thi trực tuyến</span>
             <span>·</span>
             <span>Chuẩn ma trận Bộ GD&amp;ĐT 2025</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
             Đề thi thử Tốt nghiệp THPT &amp; Kiểm tra định kỳ
           </h1>
           <p className="text-[var(--text-secondary)] text-xs sm:text-sm max-w-3xl leading-relaxed">
@@ -69,28 +70,27 @@ function ExamsContent() {
           <button
             type="button"
             onClick={() => setSelectedGrade("all")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap border cursor-pointer ${
-              selectedGrade === "all"
-                ? "bg-blue-600 text-white border-blue-600 font-semibold"
-                : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text-primary)]"
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap border cursor-pointer ${
+              selectedGrade === "all" ? TECH_ACTIVE_PILL : TECH_INACTIVE_PILL
             }`}
           >
             Tất cả đề thi
           </button>
-          {MOCK_GRADES.map((grade) => (
-            <button
-              type="button"
-              key={grade.id}
-              onClick={() => setSelectedGrade(grade.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap border cursor-pointer ${
-                selectedGrade === grade.id
-                  ? "bg-blue-600 text-white border-blue-600 font-semibold"
-                  : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              Đề thi Khối {grade.id}
-            </button>
-          ))}
+          {MOCK_GRADES.map((grade) => {
+            const gradeTheme = getGradeTheme(grade.id);
+            return (
+              <button
+                type="button"
+                key={grade.id}
+                onClick={() => setSelectedGrade(grade.id)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap border cursor-pointer ${
+                  selectedGrade === grade.id ? gradeTheme.activeTab : TECH_INACTIVE_PILL
+                }`}
+              >
+                Đề thi Khối {grade.id}
+              </button>
+            );
+          })}
         </div>
 
         {/* EXAMS GRID */}
@@ -98,19 +98,22 @@ function ExamsContent() {
           {filteredExams.map((exam) => {
             const isUnlocked = isExamUnlockedForUser(exam.slug, isDemo);
             const questionCount = getQuestionsForExam(exam).length;
+            const gradeTheme = getGradeTheme(exam.grade_id);
 
             return (
               <div
                 key={exam.id}
-                className={`hallmark-surface hallmark-surface-hover p-5 flex flex-col justify-between space-y-4 ${
-                  !isUnlocked ? "border-amber-300 dark:border-amber-800/80" : ""
+                className={`hallmark-surface hallmark-surface-hover overflow-hidden flex flex-col justify-between ${
+                  !isUnlocked ? "border-amber-300 dark:border-amber-800/80" : gradeTheme.cardHoverBorder
                 }`}
               >
+                <div className={`h-[3px] w-full bg-gradient-to-r ${gradeTheme.barGradient}`} />
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <Badge variant="default" className="font-mono">
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold border ${gradeTheme.badgeClass}`}>
                       Lớp {exam.grade_id}
-                    </Badge>
+                    </span>
                     {!isUnlocked ? (
                       <Badge variant="warning">
                         <Lock className="w-3 h-3" />
@@ -154,7 +157,7 @@ function ExamsContent() {
                       <Zap className="w-3.5 h-3.5 fill-current" />
                       +{exam.xp_reward} XP
                     </span>
-                    <span className="text-blue-600 dark:text-blue-400 font-medium">
+                    <span className={`${TECH_LINK} font-medium`}>
                       Có lời giải chi tiết
                     </span>
                   </div>
@@ -179,15 +182,18 @@ function ExamsContent() {
                     )}
                   </Link>
                 </div>
+                </div>
               </div>
             );
           })}
         </div>
 
         {/* EXAM RULES NOTE */}
-        <div className="p-5 hallmark-surface text-xs sm:text-sm text-[var(--text-secondary)] space-y-2.5">
+        <div className="hallmark-surface overflow-hidden text-xs sm:text-sm text-[var(--text-secondary)]">
+          <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
+          <div className="p-5 space-y-2.5">
           <div className="flex items-center gap-2 font-bold text-[var(--text-primary)]">
-            <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
             <span>Hướng dẫn phòng thi trực tuyến</span>
           </div>
           <ul className="list-disc pl-5 space-y-1 text-xs leading-relaxed">
@@ -196,6 +202,7 @@ function ExamsContent() {
             <li>Bạn có thể nhấn vào từng ô số để chuyển nhanh tới bất kỳ câu hỏi nào.</li>
             <li>Sau khi nộp bài, hệ thống chấm điểm theo thang 10 và hiển thị đáp án kèm giải thích.</li>
           </ul>
+          </div>
         </div>
       </main>
 

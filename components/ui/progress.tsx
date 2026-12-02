@@ -9,7 +9,7 @@ interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Progress({
   value,
   className,
-  indicatorColor = "bg-blue-600 dark:bg-blue-500",
+  indicatorColor = "bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400",
   ...props
 }: ProgressProps) {
   const percentage = Math.min(Math.max(value, 0), 100);

@@ -1,44 +1,64 @@
-/* hallmark: 2.0.0 · genre: edtech · theme: slate-editorial */
+/* IT MASTER · theme: indigo-cyan-tech */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Hallmark Floor 1: All colours and fonts through tokens declared at :root and .dark */
+/* Design tokens declared at :root (Light) and .dark (Midnight Tech) */
 :root {
-  --bg: #fafafa;
-  --bg-subtle: #f4f4f5;
+  --bg: #f4f7fc;
+  --bg-subtle: #eaf0fa;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --border: #e4e4e7;
-  --border-subtle: #f4f4f5;
-  --text-primary: #09090b;
-  --text-secondary: #52525b;
-  --text-muted: #71717a;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-subtle: #eff6ff;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --border: #dce4f2;
+  --border-subtle: #e9eff8;
+  --border-accent: rgba(79, 70, 229, 0.30);
+  --text-primary: #0b1224;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-secondary: #0891b2;
+  --accent-bright: #06b6d4;
+  --accent-violet: #7c3aed;
+  --accent-subtle: #eef2ff;
+  --accent-cyan-subtle: #ecfeff;
   --accent-contrast: #ffffff;
+  --shadow-card: 0 1px 3px rgba(11, 18, 36, 0.04), 0 8px 24px -6px rgba(79, 70, 229, 0.08);
+  --shadow-card-hover: 0 10px 28px -6px rgba(79, 70, 229, 0.16), 0 4px 12px -4px rgba(6, 182, 212, 0.12);
+  --shadow-glow: 0 6px 20px -4px rgba(79, 70, 229, 0.38), 0 2px 8px -2px rgba(6, 182, 212, 0.24);
+  --grid-line: rgba(79, 70, 229, 0.045);
   --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
 }
 
 .dark {
-  --bg: #090d16;
-  --bg-subtle: #0f1523;
-  --surface: #111827;
-  --surface-raised: #162033;
-  --border: #1f293d;
-  --border-subtle: #141d2e;
-  --text-primary: #f8fafc;
+  --bg: #060b19;
+  --bg-subtle: #0c1428;
+  --surface: #0f1830;
+  --surface-raised: #14203d;
+  --surface-glass: rgba(15, 24, 48, 0.82);
+  --border: #1e2d4f;
+  --border-subtle: #15223d;
+  --border-accent: rgba(34, 211, 238, 0.34);
+  --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-subtle: #172554;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-secondary: #22d3ee;
+  --accent-bright: #06b6d4;
+  --accent-violet: #a78bfa;
+  --accent-subtle: rgba(99, 102, 241, 0.16);
+  --accent-cyan-subtle: rgba(34, 211, 238, 0.13);
   --accent-contrast: #ffffff;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35), 0 12px 28px -8px rgba(3, 7, 18, 0.65);
+  --shadow-card-hover: 0 12px 32px -6px rgba(99, 102, 241, 0.28), 0 4px 16px -4px rgba(34, 211, 238, 0.18);
+  --shadow-glow: 0 6px 24px -4px rgba(99, 102, 241, 0.50), 0 2px 12px -2px rgba(34, 211, 238, 0.35);
+  --grid-line: rgba(56, 189, 248, 0.045);
 }
 
-/* Hallmark Floor 4: overflow-x: clip on both html and body. Never hidden, never 100vw */
+/* Overflow safety */
 html,
 body {
   overflow-x: clip;
@@ -47,18 +67,28 @@ body {
 body {
   color: var(--text-primary);
   background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(99, 102, 241, 0.11), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 90% 0%, rgba(6, 182, 212, 0.10), transparent 55%);
+  background-attachment: fixed;
   font-family: var(--font-sans);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   min-height: 100vh;
 }
 
-/* Hallmark Floor 6: :focus-visible appearing instantly */
+.dark body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 90% 0%, rgba(6, 182, 212, 0.14), transparent 55%);
+}
+
+/* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-bright);
   outline-offset: 2px;
 }
 
-/* Hallmark Floor 7: prefers-reduced-motion fallback */
+/* Reduced motion fallback */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -81,7 +111,7 @@ code, pre, kbd, samp, .font-mono {
   font-variant-numeric: tabular-nums;
 }
 
-/* Hallmark Floor 14: Container capped and centered */
+/* Container capped and centered */
 .hallmark-container {
   max-width: 1200px;
   margin-left: auto;
@@ -104,22 +134,64 @@ code, pre, kbd, samp, .font-mono {
   }
 }
 
-/* Editorial Surface styles without AI-slop glows */
+/* Elevated Indigo-Cyan Tech surfaces */
 .hallmark-surface {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .hallmark-surface-hover:hover {
-  border-color: var(--text-muted);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+/* Atmospheric Tech Mesh + Grid for Hero & Featured Banners */
+.tech-hero-bg {
+  position: relative;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(79, 70, 229, 0.14), transparent 44%),
+    radial-gradient(circle at 88% 22%, rgba(6, 182, 212, 0.15), transparent 42%),
+    radial-gradient(circle at 52% 95%, rgba(124, 58, 237, 0.08), transparent 45%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.dark .tech-hero-bg {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.25), transparent 44%),
+    radial-gradient(circle at 88% 22%, rgba(34, 211, 238, 0.20), transparent 42%),
+    radial-gradient(circle at 52% 95%, rgba(139, 92, 246, 0.16), transparent 45%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+}
+
+/* Signature Indigo -> Cyan gradient text & button helpers */
+.tech-gradient-text {
+  background-image: linear-gradient(115deg, #4f46e5 0%, #2563eb 45%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .tech-gradient-text {
+  background-image: linear-gradient(115deg, #818cf8 0%, #38bdf8 50%, #22d3ee 100%);
+}
+
+.tech-glass {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -128,9 +200,9 @@ code, pre, kbd, samp, .font-mono {
 
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: var(--accent);
 }

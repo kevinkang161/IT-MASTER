@@ -57,22 +57,25 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm transition-colors">
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] tech-glass transition-colors">
+      <div className="h-[2px] w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400" />
       {isDemo && <DemoTrialBanner />}
       <div className="hallmark-container">
         <div className="flex items-center justify-between h-16 gap-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <img
-              src="/images/logo.jpg"
-              alt="IT Master Logo"
-              className="w-9 h-9 rounded-lg object-cover border border-[var(--border)] shrink-0"
-            />
+          <Link href="/" className="group flex items-center gap-2.5 shrink-0">
+            <div className="p-[1.5px] rounded-xl bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-400 shadow-sm shadow-indigo-500/20 group-hover:shadow-cyan-500/30 transition-shadow">
+              <img
+                src="/images/logo.jpg"
+                alt="IT Master Logo"
+                className="w-9 h-9 rounded-[10px] object-cover shrink-0 block"
+              />
+            </div>
             <div className="flex flex-col leading-tight whitespace-nowrap">
-              <span className="text-sm font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap">
-                IT MASTER
+              <span className="text-sm font-extrabold tracking-tight text-[var(--text-primary)] whitespace-nowrap">
+                IT <span className="tech-gradient-text">MASTER</span>
               </span>
-              <span className="text-[10px] font-mono text-[var(--text-muted)] whitespace-nowrap">
+              <span className="text-[10px] font-mono text-indigo-600/80 dark:text-cyan-400/85 font-medium whitespace-nowrap">
                 KNTT 10 · 11 · 12
               </span>
             </div>
@@ -87,10 +90,10 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap",
+                    "px-3 py-1.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap border",
                     isActive
-                      ? "bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                      ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-cyan-300 border-indigo-200/80 dark:border-cyan-500/35 font-semibold shadow-sm shadow-indigo-500/5"
+                      : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                   )}
                 >
                   {link.label}
@@ -111,9 +114,9 @@ export function Navbar() {
                     <span className="font-mono tabular-nums">{user.streak_days || 1} ngày</span>
                   </div>
                   <div className="w-px h-3.5 bg-[var(--border)]" />
-                  <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400" title="Tổng điểm kinh nghiệm XP">
+                  <div className="flex items-center gap-1 text-indigo-600 dark:text-cyan-400" title="Tổng điểm kinh nghiệm XP">
                     <Zap className="w-3.5 h-3.5 fill-current" />
-                    <span className="font-mono tabular-nums">{(user.xp || 0).toLocaleString()} XP</span>
+                    <span className="font-mono tabular-nums font-semibold">{(user.xp || 0).toLocaleString()} XP</span>
                   </div>
                 </div>
 
@@ -122,10 +125,10 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] text-xs font-semibold transition cursor-pointer"
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--bg-subtle)] hover:border-indigo-300 dark:hover:border-cyan-500/40 text-[var(--text-primary)] text-xs font-semibold transition cursor-pointer"
                     aria-expanded={userDropdownOpen}
                   >
-                    <div className="w-5 h-5 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-[10px]">
+                    <div className="w-5 h-5 rounded-full bg-gradient-to-br from-indigo-600 to-cyan-500 text-white flex items-center justify-center font-bold text-[10px] shadow-sm">
                       {user.full_name ? user.full_name.charAt(0).toUpperCase() : "U"}
                     </div>
                     <span className="max-w-[110px] truncate">{user.full_name || "Tài khoản"}</span>
@@ -133,7 +136,7 @@ export function Navbar() {
                   </button>
 
                   {userDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-64 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-lg py-1.5 z-50 divide-y divide-[var(--border)]">
+                    <div className="absolute right-0 mt-2 w-64 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-xl shadow-indigo-950/15 py-1.5 z-50 divide-y divide-[var(--border)]">
                       <div className="px-4 py-3">
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <p className="text-xs font-bold text-[var(--text-primary)] truncate">
@@ -143,8 +146,8 @@ export function Navbar() {
                             className={cn(
                               "text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded border shrink-0",
                               isAdmin
-                                ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800"
-                                : "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+                                ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-700"
+                                : "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800"
                             )}
                           >
                             {isAdmin ? "Quản trị" : `Lớp ${user.grade_level || 12}`}
@@ -155,7 +158,7 @@ export function Navbar() {
                         </p>
                         <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
                           <span>Cấp độ {user.level || 1}</span>
-                          <span className="font-semibold text-blue-600 dark:text-blue-400 font-mono tabular-nums">
+                          <span className="font-semibold text-indigo-600 dark:text-cyan-400 font-mono tabular-nums">
                             {(user.xp || 0).toLocaleString()} XP
                           </span>
                         </div>
@@ -167,7 +170,7 @@ export function Navbar() {
                           onClick={() => setUserDropdownOpen(false)}
                           className="flex items-center gap-2.5 px-4 py-2 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition"
                         >
-                          <LayoutDashboard className="w-4 h-4 text-[var(--text-muted)]" />
+                          <LayoutDashboard className="w-4 h-4 text-indigo-500 dark:text-cyan-400" />
                           <span>Bảng học tập cá nhân</span>
                         </Link>
                         <Link
@@ -175,7 +178,7 @@ export function Navbar() {
                           onClick={() => setUserDropdownOpen(false)}
                           className="flex items-center gap-2.5 px-4 py-2 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition"
                         >
-                          <UserCircle className="w-4 h-4 text-[var(--text-muted)]" />
+                          <UserCircle className="w-4 h-4 text-indigo-500 dark:text-cyan-400" />
                           <span>Hồ sơ &amp; Lịch sử học</span>
                         </Link>
                         {isAdmin && (
@@ -184,14 +187,14 @@ export function Navbar() {
                             onClick={() => setUserDropdownOpen(false)}
                             className="flex items-center gap-2.5 px-4 py-2 text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition font-semibold"
                           >
-                            <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                            <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
                             <span>Quản trị nội dung</span>
                           </Link>
                         )}
                       </div>
 
                       {isDemo && (
-                        <div className="py-1 bg-amber-50/70 dark:bg-amber-950/30 text-xs">
+                        <div className="py-1 bg-indigo-50/70 dark:bg-indigo-950/30 text-xs">
                           <button
                             type="button"
                             onClick={async () => {
@@ -199,7 +202,7 @@ export function Navbar() {
                               await logout();
                               router.push("/register");
                             }}
-                            className="w-full flex items-center gap-2.5 px-4 py-2 font-semibold text-blue-700 dark:text-blue-300 hover:bg-amber-100/60 dark:hover:bg-amber-900/40 transition text-left cursor-pointer"
+                            className="w-full flex items-center gap-2.5 px-4 py-2 font-semibold text-indigo-700 dark:text-cyan-300 hover:bg-indigo-100/60 dark:hover:bg-indigo-900/40 transition text-left cursor-pointer"
                           >
                             <UserPlus className="w-4 h-4" />
                             <span>Đăng ký tài khoản thật</span>
@@ -276,7 +279,7 @@ export function Navbar() {
                     <div className="text-xs font-bold text-[var(--text-primary)] truncate">{user.full_name}</div>
                     <div className="text-[11px] text-[var(--text-muted)] font-mono truncate">{user.email}</div>
                   </div>
-                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shrink-0">
+                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-cyan-300 border border-indigo-200 dark:border-cyan-700/60 shrink-0">
                     {isAdmin ? "Quản trị" : `Lớp ${user.grade_level || 12}`}
                   </span>
                 </div>
@@ -285,7 +288,7 @@ export function Navbar() {
                     <Flame className="w-3.5 h-3.5 fill-current" />
                     <span>{user.streak_days || 1} ngày</span>
                   </div>
-                  <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-semibold font-mono tabular-nums">
+                  <div className="flex items-center gap-1 text-indigo-600 dark:text-cyan-400 font-semibold font-mono tabular-nums">
                     <Zap className="w-3.5 h-3.5 fill-current" />
                     <span>{(user.xp || 0).toLocaleString()} XP</span>
                   </div>
@@ -307,10 +310,10 @@ export function Navbar() {
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
                     className={cn(
-                      "px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                      "px-3 py-2 rounded-lg text-sm font-medium transition-colors border",
                       isActive
-                        ? "bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-semibold"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                        ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-cyan-300 border-indigo-200 dark:border-cyan-500/35 font-semibold"
+                        : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                     )}
                   >
                     {link.label}
@@ -337,7 +340,7 @@ export function Navbar() {
                   {isAdmin && (
                     <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="flex-1">
                       <Button variant="outline" className="w-full" size="sm">
-                        <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                        <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
                         <span>Quản trị</span>
                       </Button>
                     </Link>
