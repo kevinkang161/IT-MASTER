@@ -38,6 +38,9 @@ importers:
       react-hook-form:
         specifier: ^7.54.2
         version: 7.92.0(@types/react@19.3.0)(react@19.3.1)
+      sql.js:
+        specifier: ^1.17.0
+        version: 1.17.0
       tailwind-merge:
         specifier: ^3.0.1
         version: 3.7.0
@@ -738,6 +741,9 @@ packages:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
     engines: {node: '>=0.10.0'}
 
+  sql.js@1.17.0:
+    resolution: {integrity: sha512-HNdo5+2eSTEm7iLcfXUd2mjZX3Oe+5mJ0uDgIpirS7gSLHhZIw9kWDWxNcDVeFGEIBxJlkgo525g0CZJoH8GgA==}
+
   styled-jsx@5.1.6:
     resolution: {integrity: sha512-qSVyDTeMotdvQYoHWLNGwRFJHC+i+ZvdBRYosOFgC+Wg1vx4frN2/RG/NA7SYqqvKNLf39P2LSRA2pu6n0XYZA==}
     engines: {node: '>= 12.0.0'}
@@ -1357,6 +1363,8 @@ snapshots:
     optional: true
 
   source-map-js@1.2.2: {}
+
+  sql.js@1.17.0: {}
 
   styled-jsx@5.1.6(react@19.3.1):
     dependencies:

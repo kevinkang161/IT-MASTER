@@ -49,6 +49,7 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/learning", label: "Bài học" },
+    { href: "/code-lab", label: "Code Lab" },
     { href: "/videos", label: "Video" },
     { href: "/practice", label: "Luyện tập" },
     { href: "/exams", label: "Thi thử" },

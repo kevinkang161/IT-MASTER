@@ -18,6 +18,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - static media files
      */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|webm)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|wasm/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|webm|wasm)$).*)",
   ],
 };

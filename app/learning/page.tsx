@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Lock,
   Library,
+  Code2,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
@@ -89,7 +90,14 @@ function LearningContent() {
             <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-cyan-400">
               Chương trình GDPT 2018 · SGK Kết nối tri thức
             </span>
-            <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-[var(--border)] rounded-lg text-xs font-semibold shadow-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link href="/code-lab">
+                <Button variant="outline" size="sm" className="text-xs">
+                  <Code2 className="w-3.5 h-3.5 text-indigo-600 dark:text-cyan-400" />
+                  <span>Phòng thực hành Code Lab</span>
+                </Button>
+              </Link>
+              <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-[var(--border)] rounded-lg text-xs font-semibold shadow-sm">
               <button
                 type="button"
                 onClick={() => setViewMode("lessons")}
@@ -114,6 +122,7 @@ function LearningContent() {
                 <Library className="w-3.5 h-3.5" />
                 <span>Tóm tắt SGK</span>
               </button>
+              </div>
             </div>
           </div>
 

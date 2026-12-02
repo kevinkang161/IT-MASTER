@@ -128,8 +128,14 @@ export default function HomePage() {
                   </Link>
                   <Link href="/learning">
                     <Button variant="outline" size="lg">
-                      <Code2 className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
+                      <BookOpen className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
                       <span>Thư viện bài học</span>
+                    </Button>
+                  </Link>
+                  <Link href="/code-lab">
+                    <Button variant="outline" size="lg">
+                      <Code2 className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                      <span>Phòng Code Lab</span>
                     </Button>
                   </Link>
                 </div>

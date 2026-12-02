@@ -12,6 +12,7 @@ import {
   HelpCircle,
   Bookmark,
   BookOpen,
+  Code2,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
@@ -19,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { CodeViewer } from "@/components/ui/code-viewer";
+import { CodePlayground } from "@/components/CodePlayground";
 import { useAuth } from "@/lib/auth/auth-context";
 import {
   getUserProgress,
@@ -26,6 +28,7 @@ import {
   toggleLessonSaved,
 } from "@/lib/progress";
 import { MOCK_LESSONS, MOCK_QUESTIONS, MOCK_EXAMS } from "@/lib/mock-data";
+import { getChallengeByLessonSlug } from "@/lib/code-challenges";
 import { isLessonUnlockedForUser } from "@/lib/trial-limits";
 import { DemoLockedCard } from "@/components/auth/demo-trial-banner";
 import { getGradeTheme, TECH_LINK } from "@/lib/theme-styles";
@@ -37,6 +40,7 @@ export default function SingleLessonPage() {
 
   const lesson = MOCK_LESSONS.find((l) => l.slug === slug);
   const isUnlocked = isLessonUnlockedForUser(slug, isDemo);
+  const lessonChallenge = lesson ? getChallengeByLessonSlug(lesson.slug) : undefined;
 
   const [isCompleted, setIsCompleted] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -131,18 +135,27 @@ export default function SingleLessonPage() {
             <span>Quay lại thư viện bài học</span>
           </Link>
 
-          <button
-            type="button"
-            onClick={handleToggleSaved}
-            className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
-              isSaved
-                ? "bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300"
-                : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            <Bookmark className={`w-4 h-4 ${isSaved ? "fill-current" : ""}`} />
-            <span className="hidden sm:inline">{isSaved ? "Đã lưu bài" : "Lưu bài học"}</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <a href="#code-practice">
+              <Button size="sm" variant="outline">
+                <Code2 className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
+                <span className="hidden sm:inline">Thực hành &amp; Tự code lại</span>
+                <span className="sm:hidden">Test code</span>
+              </Button>
+            </a>
+            <button
+              type="button"
+              onClick={handleToggleSaved}
+              className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                isSaved
+                  ? "bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300"
+                  : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 ${isSaved ? "fill-current" : ""}`} />
+              <span className="hidden sm:inline">{isSaved ? "Đã lưu bài" : "Lưu bài học"}</span>
+            </button>
+          </div>
         </div>
 
         {/* LESSON HEADER */}
@@ -402,6 +415,36 @@ export default function SingleLessonPage() {
             </Card>
           </div>
         </div>
+
+        {/* INTERACTIVE CODE PRACTICE SECTION */}
+        <section id="code-practice" className="pt-4 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-cyan-400">
+                Thực hành sau bài học · Chạy trực tiếp trên trình duyệt
+              </span>
+              <h2 className="text-xl font-bold text-[var(--text-primary)] mt-0.5">
+                {lessonChallenge
+                  ? "Tự code lại & Kiểm tra kiến thức bài học"
+                  : "Phòng thực hành Code nhanh (Python / SQL / HTML-CSS)"}
+              </h2>
+            </div>
+
+            <Link
+              href="/code-lab"
+              className={`text-xs font-semibold ${TECH_LINK} hover:underline inline-flex items-center gap-1 shrink-0`}
+            >
+              <span>Mở toàn bộ Phòng Code Lab</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <CodePlayground
+            challenge={lessonChallenge}
+            initialMode={lessonChallenge ? "rewrite" : "sandbox"}
+            allowSandboxLanguageSwitch
+          />
+        </section>
       </main>
 
       <Footer />

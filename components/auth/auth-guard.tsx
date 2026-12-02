@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth/auth-context";
 const PUBLIC_EXACT_PATHS = [
   "/",
   "/learning",
+  "/code-lab",
   "/videos",
   "/exams",
   "/leaderboard",

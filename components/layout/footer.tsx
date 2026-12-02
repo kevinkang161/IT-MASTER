@@ -66,6 +66,11 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-[var(--text-secondary)]">
               <li>
+                <Link href="/code-lab" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
+                  Phòng thực hành Code Lab
+                </Link>
+              </li>
+              <li>
                 <Link href="/practice" className="hover:text-[var(--text-primary)] transition-colors">
                   Luyện câu hỏi theo chủ đề
                 </Link>
