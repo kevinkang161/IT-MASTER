@@ -25,6 +25,7 @@ import { useAuth } from "@/lib/auth/auth-context";
 import {
   getUserProgress,
   recordLessonCompleted,
+  recordQuestionPracticed,
   toggleLessonSaved,
 } from "@/lib/progress";
 import { MOCK_LESSONS, MOCK_QUESTIONS, MOCK_EXAMS } from "@/lib/mock-data";
@@ -321,7 +322,10 @@ export default function SingleLessonPage() {
                       disabled={!quizAnswer}
                       onClick={() => {
                         setQuizSubmitted(true);
-                        const isCorrect = sampleQuestion.options?.find((o) => o.id === quizAnswer)?.is_correct;
+                        const isCorrect = Boolean(
+                          sampleQuestion.options?.find((o) => o.id === quizAnswer)?.is_correct
+                        );
+                        recordQuestionPracticed(user?.id, isCorrect);
                         if (isCorrect) {
                           addXp(10, "Làm đúng câu hỏi kiểm tra nhanh bài học");
                         }

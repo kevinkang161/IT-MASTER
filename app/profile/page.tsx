@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -15,20 +15,26 @@ import {
   UserPlus,
   BookOpen,
   GraduationCap,
+  Code2,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { useAuth } from "@/lib/auth/auth-context";
 import { calculateLevel } from "@/lib/utils";
-import { getUserProgress, UserProgressData } from "@/lib/progress";
+import {
+  buildEffectiveActivityMap,
+  getUserProgress,
+  UserProgressData,
+} from "@/lib/progress";
 import { getGradeTheme, TECH_INPUT_FOCUS, TECH_LINK } from "@/lib/theme-styles";
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { user, isAdmin, updateProfile, logout } = useAuth();
+  const { user, isAdmin, isDemo, updateProfile, logout } = useAuth();
   const [fullName, setFullName] = useState(user?.full_name || "");
   const [gradeLevel, setGradeLevel] = useState<10 | 11 | 12>(user?.grade_level || 12);
   const [isSavedNotice, setIsSavedNotice] = useState(false);
@@ -44,6 +50,11 @@ export default function ProfilePage() {
       setProgressData(getUserProgress(user.id));
     }
   }, [user]);
+
+  const effectiveActivityMap = useMemo(
+    () => buildEffectiveActivityMap(progressData, isDemo),
+    [progressData, isDemo]
+  );
 
   const xpStats = calculateLevel(user?.xp ?? 0);
 
@@ -103,7 +114,7 @@ export default function ProfilePage() {
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)] transition-colors">
       <Navbar />
 
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
           <div className="space-y-1">
             <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-cyan-400">Hồ sơ cá nhân</span>
@@ -172,7 +183,7 @@ export default function ProfilePage() {
         </Card>
 
         {/* LEARNING HISTORY SUMMARY */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="overflow-hidden">
             <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 to-blue-500" />
             <div className="p-4">
@@ -200,10 +211,23 @@ export default function ProfilePage() {
           </Card>
 
           <Card className="overflow-hidden">
+            <div className="h-[3px] w-full bg-gradient-to-r from-violet-600 to-indigo-500" />
+            <div className="p-4">
+            <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
+              <span>Bài Code Lab</span>
+              <Code2 className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+            </div>
+            <div className="text-xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
+              {progressData.completedCodeLabs.length} bài
+            </div>
+            </div>
+          </Card>
+
+          <Card className="overflow-hidden">
             <div className="h-[3px] w-full bg-gradient-to-r from-cyan-500 to-sky-400" />
             <div className="p-4">
             <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
-              <span>Lượt thi đã hoàn thành</span>
+              <span>Lượt thi hoàn thành</span>
               <GraduationCap className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             </div>
             <div className="text-xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
@@ -212,6 +236,9 @@ export default function ProfilePage() {
             </div>
           </Card>
         </div>
+
+        {/* CODEFORCES-STYLE DAILY ACTIVITY HEATMAP */}
+        <ActivityHeatmap activityMap={effectiveActivityMap} isDemo={isDemo} />
 
         {/* RECENT EXAM HISTORY */}
         <Card className="p-6 space-y-4">

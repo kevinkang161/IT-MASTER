@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VideoItem, VideoChapter } from "@/types/video";
+import { useAuth } from "@/lib/auth/auth-context";
+import { recordVideoQuizCompleted } from "@/lib/progress";
 
 export const STORAGE_COMPLETED_VIDEOS_KEY = "it_master_completed_videos";
 
@@ -55,6 +57,7 @@ export function VideoSplitWorkspace({
   footerAction,
   containerClassName = "flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0",
 }: VideoSplitWorkspaceProps) {
+  const { user } = useAuth();
   const [currentSeconds, setCurrentSeconds] = useState<number>(0);
   const [activeChapterIndex, setActiveChapterIndex] = useState<number>(0);
   const [userAnswers, setUserAnswers] = useState<{ [qIdx: number]: number }>({});
@@ -87,6 +90,7 @@ export function VideoSplitWorkspace({
     setIsSubmitted(true);
     setExerciseError("");
     markVideoCompletedInStorage(video.id);
+    recordVideoQuizCompleted(user?.id, video.id);
     onComplete?.(video.id);
   };
 
