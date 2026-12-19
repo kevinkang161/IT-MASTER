@@ -31,7 +31,7 @@ export function DemoTrialBanner({ className = "" }: { className?: string }) {
             Chế độ học thử
           </span>
           <span className="text-[var(--text-secondary)]">
-            Giới hạn 3 bài học và 1 đề thi. Đăng ký miễn phí để lưu tiến độ và mở khóa toàn bộ.
+            Mở mẫu 6 bài tiêu biểu (Lớp 10, 11, 12), 1 đề thi thử, Luyện tập &amp; Code Lab. Đăng ký miễn phí để mở khóa toàn bộ.
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -95,7 +95,7 @@ export function DemoLockedCard({
           Nội dung này dành cho tài khoản học sinh chính thức
         </h2>
         <p className="text-sm text-[var(--text-secondary)] max-w-lg mx-auto leading-relaxed">
-          Tài khoản học thử được trải nghiệm <strong>3 bài học</strong> và <strong>1 đề thi</strong> mẫu. Hãy đăng ký tài khoản miễn phí để mở khóa toàn bộ kho {itemType} và lưu lại kết quả cá nhân.
+          Tài khoản học thử được trải nghiệm <strong>6 bài học tiêu biểu (Lớp 10, 11, 12)</strong>, <strong>1 đề thi thử</strong> cùng khu vực Luyện tập &amp; Code Lab. Hãy đăng ký tài khoản miễn phí để mở khóa toàn bộ kho {itemType} và lưu lại kết quả cá nhân.
         </p>
       </div>
 

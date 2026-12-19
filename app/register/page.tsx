@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -18,15 +18,13 @@ import { getGradeTheme, TECH_INPUT_FOCUS, TECH_LINK } from "@/lib/theme-styles";
 function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { register, isDemo, logout } = useAuth();
+  const { register } = useAuth();
 
-  useEffect(() => {
-    if (isDemo) {
-      logout();
-    }
-  }, [isDemo, logout]);
-
-  const redirectUrl = searchParams?.get("redirect") || "/dashboard";
+  const rawRedirect = searchParams?.get("redirect") || "/dashboard";
+  const redirectUrl =
+    rawRedirect.startsWith("/") && !rawRedirect.startsWith("/register")
+      ? rawRedirect
+      : "/dashboard";
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");

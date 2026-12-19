@@ -15,6 +15,7 @@ import {
   LayoutDashboard,
   UserCircle,
   UserPlus,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -28,7 +29,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { user, isAdmin, isDemo, logout } = useAuth();
+  const { user, isAdmin, isDemo, loginDemo, logout } = useAuth();
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -39,6 +40,15 @@ export function Navbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  const handleStartDemo = () => {
+    setMobileMenuOpen(false);
+    setUserDropdownOpen(false);
+    loginDemo();
+    if (pathname === "/" || pathname === "/login" || pathname === "/register") {
+      router.push("/dashboard");
+    }
+  };
 
   const handleLogout = async () => {
     setUserDropdownOpen(false);
@@ -239,6 +249,16 @@ export function Navbar() {
               </div>
             ) : (
               <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={handleStartDemo}
+                  className="border-indigo-200 dark:border-cyan-500/40 text-indigo-700 dark:text-cyan-300 bg-indigo-50/60 dark:bg-indigo-950/40 hover:bg-indigo-100/70 dark:hover:bg-indigo-900/50"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Học thử</span>
+                </Button>
                 <Link href="/login">
                   <Button variant="outline" size="sm">
                     <span>Đăng nhập</span>
@@ -358,6 +378,16 @@ export function Navbar() {
                 </>
               ) : (
                 <>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleStartDemo}
+                    className="flex-1 border-indigo-200 dark:border-cyan-500/40 text-indigo-700 dark:text-cyan-300 bg-indigo-50/60 dark:bg-indigo-950/40"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    <span>Học thử nhanh</span>
+                  </Button>
                   <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="flex-1">
                     <Button variant="outline" className="w-full" size="sm">
                       <LogIn className="w-4 h-4" />

@@ -35,7 +35,7 @@ function AuthGuardInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { user, isLoading, isAdmin, isDemo, logout } = useAuth();
+  const { user, isLoading, isAdmin, isDemo } = useAuth();
   const [isRedirecting, setIsRedirecting] = useState(false);
 
   useEffect(() => {
@@ -53,13 +53,9 @@ function AuthGuardInner({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // 2. Demo user navigating to /login or /register: end trial session cleanly
-    if (user && isDemo && (pathname === "/login" || pathname === "/register")) {
-      logout();
-      return;
-    }
-
-    // 3. Authenticated real user trying to access /login or /register
+    // 2. Authenticated real user trying to access /login or /register
+    // (Demo users are allowed to view /login or /register if they navigate there to switch to a real account,
+    // without forcefully logging them out mid-transition when entering trial mode.)
     if (user && !isDemo && (pathname === "/login" || pathname === "/register")) {
       setIsRedirecting(true);
       const redirectTarget = searchParams?.get("redirect") || "/dashboard";
@@ -67,7 +63,7 @@ function AuthGuardInner({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // 4. Non-admin trying to access /admin
+    // 3. Non-admin trying to access /admin
     if (user && pathname.startsWith("/admin") && !isAdmin) {
       setIsRedirecting(true);
       router.replace("/dashboard");
@@ -75,7 +71,7 @@ function AuthGuardInner({ children }: { children: React.ReactNode }) {
     }
 
     setIsRedirecting(false);
-  }, [user, isLoading, pathname, searchParams, isAdmin, isDemo, logout, router]);
+  }, [user, isLoading, pathname, searchParams, isAdmin, isDemo, router]);
 
   const publicRoute = isPublicPath(pathname);
 

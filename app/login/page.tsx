@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -19,15 +19,13 @@ import { TECH_INPUT_FOCUS, TECH_LINK } from "@/lib/theme-styles";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { login, isDemo, logout } = useAuth();
+  const { login, loginDemo, isDemo } = useAuth();
 
-  useEffect(() => {
-    if (isDemo) {
-      logout();
-    }
-  }, [isDemo, logout]);
-
-  const redirectUrl = searchParams?.get("redirect") || "/dashboard";
+  const rawRedirect = searchParams?.get("redirect") || "/dashboard";
+  const redirectUrl =
+    rawRedirect.startsWith("/") && !rawRedirect.startsWith("/login")
+      ? rawRedirect
+      : "/dashboard";
   const isRequired = searchParams?.get("required") === "1";
 
   const [email, setEmail] = useState("");
@@ -48,7 +46,7 @@ function LoginForm() {
     setIsLoading(false);
 
     if (result.success) {
-      router.push(redirectUrl);
+      router.replace(redirectUrl);
     } else {
       setError(
         result.error || "Đăng nhập không thành công. Vui lòng kiểm tra lại email hoặc mật khẩu."
@@ -56,11 +54,11 @@ function LoginForm() {
     }
   };
 
-  const handleDemoStudentLogin = async () => {
+  const handleDemoStudentLogin = () => {
+    setError("");
     setIsLoading(true);
-    await login("hocsinh.demo@itmaster.edu.vn", "demo123456");
-    setIsLoading(false);
-    router.push(redirectUrl);
+    loginDemo();
+    router.replace(redirectUrl);
   };
 
   return (
@@ -97,7 +95,21 @@ function LoginForm() {
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        {isRequired && (
+        {isDemo && !isLoading && (
+          <div className="mb-4 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-xs sm:text-sm flex items-center justify-between gap-3">
+            <span className="text-emerald-800 dark:text-emerald-200 font-medium">
+              Bạn đang ở chế độ Học thử.
+            </span>
+            <Link
+              href={redirectUrl}
+              className="font-semibold text-indigo-600 dark:text-cyan-400 hover:underline shrink-0"
+            >
+              Tiếp tục học thử →
+            </Link>
+          </div>
+        )}
+
+        {isRequired && !isDemo && (
           <div className="mb-4 p-3.5 rounded-xl bg-[var(--accent-subtle)] border border-indigo-200 dark:border-cyan-500/30 text-[var(--text-primary)] text-xs sm:text-sm flex items-start gap-3">
             <div className="p-1.5 rounded-lg bg-gradient-to-br from-indigo-600 to-cyan-500 text-white shrink-0 mt-0.5">
               <BookmarkCheck className="w-4 h-4" />
@@ -198,7 +210,7 @@ function LoginForm() {
               disabled={isLoading}
             >
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              <span>Học thử — Tài khoản Mẫu (Giới hạn 3 bài)</span>
+              <span>Học thử — Tài khoản Mẫu (Mở mẫu Lớp 10 · 11 · 12)</span>
             </Button>
           </div>
           </div>

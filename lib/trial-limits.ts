@@ -1,19 +1,26 @@
-export const DEMO_MAX_TRIAL_LESSONS = 3;
-
-// The 3 starter trial lessons unlocked for demo exploration:
+// Representative trial lessons unlocked across all 3 grades (10, 11, 12):
+// 2 lessons per grade (1 foundational theory + 1 hands-on coding/SQL/web practice lesson)
 export const DEMO_ALLOWED_LESSON_SLUGS = [
+  // Khối 10: Lý thuyết nền tảng & Python căn bản
   "thong-tin-du-lieu-thiet-bi-thong-minh",
-  "he-nhi-phan-va-bieu-dien-du-lieu",
-  "mang-internet-va-an-toan-so",
+  "lap-trinh-python-can-ban",
+  // Khối 11: CSDL quan hệ & Truy vấn SQL
+  "co-so-du-lieu-quan-he-khoa-chinh",
+  "ngon-ngu-truy-van-sql-nang-cao",
+  // Khối 12: Trí tuệ nhân tạo AI & Thiết kế Web HTML5/CSS3
+  "tri-tue-nhan-tao-ai-dac-trung-phan-loai",
+  "thiet-ke-web-html5-css3-box-model",
 ];
+
+export const DEMO_MAX_TRIAL_LESSONS = DEMO_ALLOWED_LESSON_SLUGS.length;
 
 /**
  * Checks if a lesson is unlocked for a given user.
- * - Real registered users have 100% full unlocked access to all 95+ lessons.
- * - Demo/sample student accounts are limited to the 3 trial lessons.
+ * - Real registered users have 100% full unlocked access to all lessons.
+ * - Demo/sample student accounts unlock 2 representative lessons per grade (10, 11, 12).
  */
 export function isLessonUnlockedForUser(lessonSlug: string, isDemo: boolean): boolean {
-  if (!isDemo) return true; // Full access for registered students!
+  if (!isDemo) return true;
   return DEMO_ALLOWED_LESSON_SLUGS.includes(lessonSlug);
 }
 
